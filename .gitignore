@@ -15,6 +15,7 @@ public/data/
 
 # editor / OS
 .DS_Store
+.playwright-mcp/
 .idea/
 *.swp
 

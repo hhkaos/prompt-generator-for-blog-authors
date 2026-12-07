@@ -47,7 +47,7 @@ Scope is `SPEC.md` §12 M0; that table and §3.1/§3.3 stay authoritative. This 
 - [x] `.github/workflows/ci.yml` — Node 22, `npm ci`, `validate:data` (§15 wants it in CI from M0), lint, `tsc -b`, test, build
 - [x] `.github/workflows/deploy.yml` — push to `main` → build → `upload-pages-artifact` + `deploy-pages`, `pages: write` + `id-token: write`, concurrency group
 - [x] `vite.config.ts` → `base: '/prompt-generator-for-blog-authors/'`
-- [ ] **Owner, manual:** repo Settings → Pages → source = GitHub Actions
+- [x] **Owner, manual:** repo Settings → Pages → source = GitHub Actions
 
 ### 6. Docs
 - [x] `CLAUDE.md` status line flipped (M0 done, next M1) + M0 facts (commands, file map)
@@ -59,4 +59,4 @@ Scope is `SPEC.md` §12 M0; that table and §3.1/§3.3 stay authoritative. This 
 - [x] DevTools → Rendering → emulate `prefers-color-scheme` light and dark; whole app including scrollbars switches
 - [x] `npm run validate:data` → `0 error(s)`; `npm run lint`; `tsc -b`; `npm test`
 - [x] `npm run build && npx vite preview --base /prompt-generator-for-blog-authors/`: asset URLs carry the base prefix
-- [ ] Deployed Pages URL re-checked in the network panel (assets break on the deployed base, not locally) and the skill's §14.2(6) checklist re-run
+- [x] Deployed at <https://www.rauljimenez.info/prompt-generator-for-blog-authors/> (project site under the owner's custom domain, so `base` is unchanged): 17 requests, none third-party, none failed; `./data/blog-types.json` serves 200

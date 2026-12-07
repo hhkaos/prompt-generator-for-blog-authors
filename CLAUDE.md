@@ -36,5 +36,5 @@ A static SPA that helps blog authors generate ready-to-paste AI prompts for idea
 - **Calcite APIs come from the docs, never from memory.** The `esri-developer` MCP server (`.mcp.json`) and the `build-with-calcite-design-system` skill are configured for this. Details and the reasons in `SPEC.md` §14.
 - **After touching `data/**`, run `python3 scripts/validate-data.py`.** It enforces relationships no per-file schema can see. It caught real drift on its first run.
 - **All prompt text lives in `data/*.json`**, never hardcoded in components. Forks are expected to customize by editing JSON.
-- `assets/` is gitignored: copyrighted third-party reference material. See `SPEC.md` §14.4.
+- `assets/` is gitignored and now empty: the third-party reference infographics were deleted once their structures were absorbed into `data/blog-types.json` with attribution. See `SPEC.md` §14.4 before adding any.
 - Challenge a request that conflicts with a recorded decision, once, with the entry quoted — then follow the decision made.
