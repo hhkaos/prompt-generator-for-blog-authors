@@ -51,7 +51,7 @@ Scope is `SPEC.md` §12 M0; that table and §3.1/§3.3 stay authoritative. This 
 
 ### 6. Docs
 - [x] `CLAUDE.md` status line flipped (M0 done, next M1) + M0 facts (commands, file map)
-- [ ] Run `init-memory` after this lands (know-how `product.md`)
+- [x] Ran `init-memory` (hhkaos/ai-codings-agents-resources): shared `PROJECT.md` + minimal `CLAUDE.md` and `AGENTS.md`
 
 ## Verification
 - [x] `npm ci && npm run dev`: shell renders; icons load from `/assets/`, not `js.arcgis.com` (network panel); **Customize** expands; <800 px flips to overlay

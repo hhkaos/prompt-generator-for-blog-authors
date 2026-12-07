@@ -1,40 +1,65 @@
-# Prompt Generator for Blog Authors
+# Prompt Generator for Blog Authors — Claude Code
 
-A static SPA that helps blog authors generate ready-to-paste AI prompts for ideating and reviewing their articles. React 19 + TypeScript + Vite + Calcite Design System, deployed to GitHub Pages. No backend, no accounts, no LLM calls — it generates prompts, it never runs them.
+> A static SPA that helps blog authors generate ready-to-paste AI prompts for ideating and reviewing their articles.
 
-**Status: M0 (shell) complete.** Next step is M1 in `SPEC.md` §12 — data loading, blogs CRUD, the configuration editor, and the assembly engine. Progress for the milestone in flight is tracked in `docs/plans/`.
+Project-level instructions for Claude Code. Read this at the start of every session.
 
-## Commands
+Read `PROJECT.md` for full project context: stack, architecture, commands, coding style, constraints, Calcite patterns, known issues, deployment, and git conventions.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Vite dev server at `/prompt-generator-for-blog-authors/` (the GitHub Pages base) |
-| `npm run build` | `tsc -b` + `vite build` into `dist/` |
-| `npm run lint` / `npm run format` | oxlint / Prettier |
-| `npm test` | Vitest |
-| `npm run validate:data` | The `data/**` relationship checks |
+**Status: M0 (shell) complete, deployed.** Next step is M1 in `SPEC.md` §12 — data loading, blogs CRUD, the configuration editor, and the assembly engine.
 
-`npm install` and `npm run build` copy the Calcite assets into `public/assets` and `data/` into `public/data`. Both are gitignored build inputs — edit `data/` at the repo root, never `public/data`.
+---
 
-## File map
+## Behaviour rules
 
-- `src/app/calcite.ts` — the only place Calcite elements are registered. `calcite-assets.ts` next to it sets the asset path and must stay a separate module (ES imports are hoisted).
-- `src/app/AppShell.tsx` — the §3.3 layout: prompt in the Shell's content area, configuration in a collapsed `panel-start`.
-- `src/lib/useCalciteEvent.ts` — the only sanctioned way to listen to `calcite*` events; React 19 does not map them to `onX` props.
-- `src/app/phases.ts` — M0 placeholder labels, to be replaced by the `data/phases/*.json` load in M1.
+### Plan each milestone in `docs/plans/`
 
-## Read before planning
+Before implementing a milestone, write the plan there as checkboxes with the decisions taken, and tick them as you go. Scope changes go in `SPEC.md`, never in the plan file. Delete the file when the milestone closes — by then its content lives in the code and the spec.
 
-| File | What it settles |
-|---|---|
-| `SPEC.md` | The authoritative design. §1.1 user flows, §3 the Calcite integration contract, §5 data model, §7 prompt assembly, §9 export/import, §12 milestones |
-| `docs/knowhow/` | Pitfalls, taste, and **approaches already rejected**. Read the area file for what you are touching, and say so if a task conflicts with an entry |
-| `README.md` | What the project is, for contributors |
+### Verify UI changes in the real app
 
-## Working agreement
+A passing build is not evidence that a UI change works. Run the app, drive it, and check the deployed URL as well as localhost — the base path is where things break. M0's asset bug produced a clean build, clean types, and 404s on every icon.
 
-- **Calcite APIs come from the docs, never from memory.** The `esri-developer` MCP server (`.mcp.json`) and the `build-with-calcite-design-system` skill are configured for this. Details and the reasons in `SPEC.md` §14.
-- **After touching `data/**`, run `python3 scripts/validate-data.py`.** It enforces relationships no per-file schema can see. It caught real drift on its first run.
-- **All prompt text lives in `data/*.json`**, never hardcoded in components. Forks are expected to customize by editing JSON.
-- `assets/` is gitignored and now empty: the third-party reference infographics were deleted once their structures were absorbed into `data/blog-types.json` with attribution. See `SPEC.md` §14.4 before adding any.
-- Challenge a request that conflicts with a recorded decision, once, with the entry quoted — then follow the decision made.
+### Ask before destructive actions
+
+Confirm before: deleting files, force-pushing, resetting git state, dropping packages.
+
+### Keep responses concise
+
+Prefer showing changed code over explaining it. Use markdown link syntax for file references.
+
+---
+
+## Closing the loop (always follow these — non-negotiable)
+
+These rules apply in every session regardless of other settings.
+
+### After fixing a bug or correcting wrong AI behaviour
+
+Once a problem is resolved, ask:
+
+> "Should I update any context file to prevent this mistake in future sessions? (`PROJECT.md`, `SPEC.md`, `docs/knowhow/`, known issues table, what-to-avoid list)"
+
+Do not assume the answer is no. The goal is to make each mistake a one-time event.
+
+### After any specification change
+
+If requirements, scope, constraints, or data models changed during the session, ask:
+
+> "`SPEC.md` may be out of date — want me to update it with what changed?"
+
+Never let the spec drift silently from what was agreed in conversation.
+
+### After discovering a new API quirk, gotcha, or non-obvious behaviour
+
+Add it to the **Known issues / differences** table in `PROJECT.md` and ask the user to confirm the entry before closing. Know-how entries follow `docs/knowhow/README.md`: propose, don't write.
+
+### After completing a significant feature or milestone
+
+Ask:
+
+> "Should I update `docs/plans/`, `PROJECT.md`'s architecture section, or `CLAUDE.md`'s status line to reflect what was built?"
+
+### When something in this context file turns out to be wrong
+
+Correct it immediately. Do not continue working around a known inaccuracy in the instructions.
