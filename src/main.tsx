@@ -2,10 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './app/calcite'
 import './index.css'
-import { AppShell } from './app/AppShell'
+import { App } from './app/App'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AppShell />
+    <App />
   </StrictMode>,
 )

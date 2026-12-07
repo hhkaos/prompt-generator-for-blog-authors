@@ -1,0 +1,12 @@
+/* Layout only; every value is a Calcite token (SPEC.md §3.1). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-lg);
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow: auto;
+  padding: var(--calcite-spacing-xl);
+  background-color: var(--calcite-color-background);
+}

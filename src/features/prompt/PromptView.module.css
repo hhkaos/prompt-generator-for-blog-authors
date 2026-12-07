@@ -1,0 +1,114 @@
+/* Layout only; every value is a Calcite token (SPEC.md §3.1). */
+
+.view {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--calcite-spacing-sm) var(--calcite-spacing-md);
+  padding: var(--calcite-spacing-lg) var(--calcite-spacing-xl) 0;
+}
+
+.titles {
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--calcite-color-text-1);
+  font-size: var(--calcite-font-size-1);
+}
+
+.purpose,
+.presetDescription {
+  margin: var(--calcite-spacing-xxs) 0 0;
+  color: var(--calcite-color-text-3);
+  font-size: var(--calcite-font-size--1);
+}
+
+.presetDescription {
+  flex-basis: 100%;
+  font-size: var(--calcite-font-size--2);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calcite-spacing-sm);
+  align-items: center;
+}
+
+.preset {
+  min-inline-size: 14rem;
+}
+
+/* The prompt: comfortable reading width and line height (SPEC.md §4.2). */
+.body {
+  flex: 1 1 auto;
+  overflow: auto;
+  margin: var(--calcite-spacing-md) var(--calcite-spacing-xl);
+  padding: var(--calcite-spacing-lg);
+  background-color: var(--calcite-color-foreground-1);
+  border: var(--calcite-border-width-sm) solid var(--calcite-color-border-3);
+  border-radius: var(--calcite-corner-radius);
+  color: var(--calcite-color-text-1);
+  font-size: var(--calcite-font-size--1);
+  line-height: var(--calcite-font-line-height-relative-relaxed);
+  white-space: pre-wrap;
+}
+
+.unresolved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--calcite-spacing-xxs);
+  background: none;
+  color: inherit;
+  text-decoration: underline wavy var(--calcite-color-status-warning);
+  text-underline-offset: 3px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calcite-spacing-sm) var(--calcite-spacing-md);
+  align-items: center;
+  padding: 0 var(--calcite-spacing-xl) var(--calcite-spacing-lg);
+}
+
+.status {
+  display: inline-flex;
+}
+
+.copied,
+.failed,
+.unresolvedNote {
+  display: inline-flex;
+  gap: var(--calcite-spacing-xxs);
+  align-items: center;
+}
+
+.copied {
+  color: var(--calcite-color-status-success);
+  font-size: var(--calcite-font-size--2);
+}
+
+.failed {
+  color: var(--calcite-color-status-danger);
+  font-size: var(--calcite-font-size--2);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calcite-spacing-xs) var(--calcite-spacing-md);
+  margin-inline-start: auto;
+  color: var(--calcite-color-text-3);
+  font-size: var(--calcite-font-size--2);
+}

@@ -1,0 +1,15 @@
+/* Layout only; every value is a Calcite token (SPEC.md §3.1). */
+
+.typeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-xs);
+  margin-block-start: var(--calcite-spacing-sm);
+  color: var(--calcite-color-text-2);
+  font-size: var(--calcite-font-size--2);
+  line-height: var(--calcite-font-line-height-relative-snug);
+}
+
+.typeInfo p {
+  margin: 0;
+}

@@ -1,0 +1,162 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`assembly with shipped defaults and an empty Publication context > phase-final-pass 1`] = `
+"Attached you have a draft blog article.
+
+Act as a:
+- Developer advocate
+
+Help me to do a final review of this article and:
+- Provide constructive feedback, but do not rewrite it
+- Check that the tone of the article is: Casual, Informative, Professional, Objective, Friendly, Authoritative
+- Identify marketing fluff and suggest improvements
+- Identify filler words, buzzwords, and ambiguity, and suggest improvements
+- Look for anything that could be considered overly promotional, commercial, or salesy
+
+The output should be:
+- A high-level summary of what works well and what can be improved
+- Concrete suggested wording for each proposed change
+
+Keep in mind the following context:
+- The style of the article should be: Technical, Informative, Argumentative, Expository
+
+About the audience of this article:
+- Software developer specialists
+- Low-code / no-code developers
+- Planning & requirements analysis specialists (software architects, security engineers, business analysts, ...)
+- IT & infrastructure specialists
+- Its major concerns are: Ease of integration, Learning curve, Team productivity, Performance, Price
+- Its seniority is: Senior (5-10 years), Expert (+10 years)
+
+And also that the ultimate goal of the article is:
+- Encourage trying"
+`;
+
+exports[`assembly with shipped defaults and an empty Publication context > phase-ideation 1`] = `
+"Act as a:
+- Content manager or content strategist
+- With programming knowledge
+- Developer advocate
+
+Help me:
+- Find ideas for topics based on discussions in other forums
+- Identify frequently asked questions and pain points about Vector tiles 101
+
+Keep in mind the following context:
+- The tone of the article should be: Casual, Informative, Professional, Objective, Friendly, Authoritative
+- The style of the article should be: Technical, Informative, Argumentative, Expository
+- The content should resonate with the audience's needs, concerns, and context
+- Educate the reader about their problem, not only about the solution. The article should show genuine expertise in the reader's domain, not just promote what we built
+
+This article is targeted to:
+- Software developer specialists
+- Low-code / no-code developers
+- Planning & requirements analysis specialists (software architects, security engineers, business analysts, ...)
+- IT & infrastructure specialists
+- Its major concerns are: Ease of integration, Learning curve, Team productivity, Performance, Price
+- Its seniority is: Senior (5-10 years), Expert (+10 years)
+
+And remember that the ultimate goal of the article is:
+- Encourage trying"
+`;
+
+exports[`assembly with shipped defaults and an empty Publication context > phase-initial-review 1`] = `
+"Attached you have a draft blog article.
+
+Act as a:
+- Software engineer
+- With expertise in editorial and content review skills
+- Developer advocate
+
+Help me to review the article and:
+- Provide constructive feedback, but do not rewrite it
+- Identify gaps in the content and suggest improvements
+- Look for anything that could be considered overly promotional, commercial, or salesy
+- Evaluate whether the content reflects what is genuinely distinctive about problems, and explain why or why not
+- Find possible coherence problems
+
+The output should be:
+- A high-level summary of what works well and what can be improved
+- A section-by-section analysis
+- A bullet list with what works well, plus actionable suggestions for improvement
+
+Keep in mind the following context:
+- The tone of the article should be: Casual, Informative, Professional, Objective, Friendly, Authoritative
+- The style of the article should be: Technical, Informative, Argumentative, Expository
+
+About the audience of this article:
+- Software developer specialists
+- Low-code / no-code developers
+- Planning & requirements analysis specialists (software architects, security engineers, business analysts, ...)
+- IT & infrastructure specialists
+- Its major concerns are: Ease of integration, Learning curve, Team productivity, Performance, Price
+- Its seniority is: Senior (5-10 years), Expert (+10 years)
+
+And also that the ultimate goal of the article is:
+- Encourage trying"
+`;
+
+exports[`assembly with shipped defaults and an empty Publication context > phase-readability 1`] = `
+"Attached you have a draft blog article.
+
+Act as a:
+- Editorial and content specialist (technical editor, content editor, copy editor, ...)
+
+Help me to review the article and:
+- Provide constructive feedback, but do not rewrite it
+- Identify paragraphs that could be rephrased as bullet lists
+- Provide feedback to make the article strike a balance between being informative and easy to read
+- Suggest improvements for headings, subheadings, and paragraph transitions
+- Offer recommendations to improve readability
+- Simplify product-specific jargon
+- Simplify terms or expressions that may be difficult for non-native English speakers, such as figurative language and idioms, and propose alternatives
+
+The output should be:
+- A section-by-section analysis
+
+Keep in mind the following context:
+- The tone of the article should be: Casual, Informative, Professional, Objective, Friendly, Authoritative
+
+About the audience of this article:
+- Software developer specialists
+- Low-code / no-code developers
+- Planning & requirements analysis specialists (software architects, security engineers, business analysts, ...)
+- IT & infrastructure specialists
+- Its major concerns are: Ease of integration, Learning curve, Team productivity, Performance, Price
+- Its seniority is: Senior (5-10 years), Expert (+10 years)
+
+And also that the ultimate goal of the article is:
+- Encourage trying"
+`;
+
+exports[`assembly with shipped defaults and an empty Publication context > phase-technical-accuracy 1`] = `
+"Attached you have a draft blog article.
+
+Act as a:
+- Subject-matter expert (SME) in Vector tiles 101
+
+Help me to review the article and:
+- Provide constructive feedback and add citations from the provided text, but do not rewrite it
+- Any claim you make must be accompanied by a quote from the text provided. Do not invent
+- Critique the content like a skeptical audience would
+- Highlight technical explanations that might be controversial
+
+The output should be:
+- A high-level summary of what works well and what can be improved
+- A section-by-section analysis
+
+Keep in mind the following context:
+- The tone of the article should be: Casual, Informative, Professional, Objective, Friendly, Authoritative
+- The style of the article should be: Technical, Informative, Argumentative, Expository
+
+About the audience of this article:
+- Software developer specialists
+- Low-code / no-code developers
+- Planning & requirements analysis specialists (software architects, security engineers, business analysts, ...)
+- IT & infrastructure specialists
+- Its major concerns are: Ease of integration, Learning curve, Team productivity, Performance, Price
+- Its seniority is: Senior (5-10 years), Expert (+10 years)
+
+And also that the ultimate goal of the article is:
+- Encourage trying"
+`;

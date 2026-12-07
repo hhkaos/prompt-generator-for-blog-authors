@@ -1,0 +1,98 @@
+/* Layout only; every value is a Calcite token (SPEC.md §3.1). */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-md);
+  max-inline-size: 40rem;
+  margin: var(--calcite-spacing-xxxl) auto 0;
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  color: var(--calcite-color-text-1);
+  font-size: var(--calcite-font-size-2);
+  font-weight: var(--calcite-font-weight-semibold);
+}
+
+.lead {
+  margin: 0;
+  color: var(--calcite-color-text-2);
+  font-size: var(--calcite-font-size-0);
+  line-height: var(--calcite-font-line-height-relative-relaxed);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calcite-spacing-sm);
+  justify-content: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-lg);
+  inline-size: 100%;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--calcite-spacing-md);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--calcite-spacing-lg);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calcite-spacing-xxs);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--calcite-spacing-sm);
+  margin-block-start: var(--calcite-spacing-sm);
+  color: var(--calcite-color-text-3);
+  font-size: var(--calcite-font-size--2);
+}
+
+.phaseDots {
+  display: inline-flex;
+  gap: var(--calcite-spacing-xxs);
+}
+
+.dot,
+.dotUsed {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--calcite-spacing-lg);
+  block-size: var(--calcite-spacing-lg);
+  border-radius: 50%;
+  border: var(--calcite-border-width-sm) solid var(--calcite-color-border-1);
+  font-size: var(--calcite-font-size--3);
+}
+
+.dotUsed {
+  border-color: var(--calcite-color-brand);
+  background-color: var(--calcite-color-brand);
+  color: var(--calcite-color-text-inverse);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calcite-spacing-md);
+}
