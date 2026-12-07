@@ -45,7 +45,9 @@ These two were chosen over adoption metrics, and that choice has teeth: when a m
 
 1. Open the app. Empty state, two buttons. Click **New article**.
 2. Type a title. Leave the description empty. Confirm.
-3. The setup step shows four questions (audience, goal, tone, style), each pre-filled with the shipped defaults. Adjust the audience roles, leave the rest. Continue.
+3. The setup step shows **four questions only** — audience, goal, tone, style — each pre-filled with the shipped defaults. Adjust the audience roles, leave the rest. Continue.
+
+   The four article-context dimensions of §6.5 are deliberately **not** here. They are real improvements to a prompt and a certain way to make a first run feel like a form, so they live one level down: a *Refine context* disclosure in the setup bar, discovered on the second or third article rather than imposed on the first.
 4. The workspace opens on **Phase 1 · Ideation**, showing a complete, ready prompt.
 5. Click **Copy prompt**. Paste into an assistant.
 
