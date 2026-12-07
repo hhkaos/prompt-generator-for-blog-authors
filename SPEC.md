@@ -184,6 +184,9 @@ The §4 wireframes translate to Calcite as follows. Verify each component's curr
 | Configuration pane | `calcite-shell-panel slot="panel-start" resizable`, containing a `calcite-panel`. Bounds set with `--calcite-shell-panel-width` / `--calcite-shell-panel-max-width` (5.2 has no `min-width` variable) |
 | Prompt preview | the Shell's **default content area** — see §3.3 |
 | Phase tabs | `calcite-tabs` + `calcite-tab-nav` + `calcite-tab-title` + `calcite-tab` |
+| Preset picker | `calcite-select` + `calcite-option`. A value with a visible current state (`Standard review (modified)`), which is what Select is for; dropdowns stay for action menus |
+| Optional injected sections (blog structure, interview questions, checklist) | `calcite-switch` inside the section's `calcite-block` |
+| Setup questions and facets | `calcite-combobox selection-mode="multiple" allow-custom-values`; typed values become `customTexts` |
 | Collapsible option sections (`Role 3/8`) | `calcite-block` with a status/`calcite-chip` for the count badge |
 | Option rows | `calcite-list` + `calcite-list-item`, `selection-mode="multiple"`; the option description goes in the item's content slot, not a tooltip |
 | Reordering lists in the Library | `calcite-list` with `drag-enabled` (keyboard-accessible: the drag handle opens a drag menu with arrow keys/space/enter) |
@@ -191,7 +194,7 @@ The §4 wireframes translate to Calcite as follows. Verify each component's curr
 | Tone and style pickers (50 and 11 entries, in setup) | `calcite-combobox selection-mode="multiple"` with `calcite-combobox-item`. A 50-item checkbox list would dominate the setup step; a combobox keeps it to one control and is searchable. The chosen items render back as `calcite-chip`s with their description available on expand |
 | Blog cards | `calcite-card` + `calcite-chip` for audience/goal chips |
 | New article, Archive, Import review | `calcite-dialog` |
-| Start-from, format menu, `⋯` menus | `calcite-dropdown` + `calcite-dropdown-group`/`calcite-dropdown-item`, triggered by `calcite-action` |
+| Start-from, format menu, `⋯` menus | `calcite-dropdown` + `calcite-dropdown-group`/`calcite-dropdown-item`, anchored to a `calcite-action` through the dropdown's `referenceElement` (the `trigger` slot is deprecated since 5.1) |
 | Title / description / URL inputs | `calcite-input-text`, `calcite-text-area`, `calcite-label` |
 | Banners (storage failure, unresolved placeholder, corrupt state) | `calcite-notice` (inline, persistent) and `calcite-alert` (transient) |
 | Copy confirmation | inline `calcite-icon` + text inside the preview footer, not a floating toast |
@@ -268,7 +271,7 @@ Four places, no more:
   - **Shipped defaults** — the `default: true` flags from `/data`, ignoring the author's saved defaults. The escape hatch when your own defaults have drifted.
   - **A previous article** — a searchable list of existing blogs, active and archived, most recent first. Copies the configuration and every phase selection, including per-blog custom lines; does not copy title, description, topic, or archive data.
   - **Blank** — nothing checked. For authors who want to build the prompt deliberately.
-- Each card: title, description, chips for audience roles and goal, last-edited date, which phases have been used (`1 2 3 4 5` with the used ones filled), and a `⋯` menu (Duplicate, Export, Archive, Delete).
+- Each card: title, description, chips for audience roles and goal, last-edited date, which phases have been used (`1 2 3 4 5` with the used ones filled), and a `⋯` menu (Edit details, Duplicate, Export, Archive, Delete). Title and description are also editable from the workspace header.
 - Tabs: **Active** / **Archived**. Archived cards are muted and show the published URL if one was recorded.
 - Empty state: one sentence explaining the tool plus two buttons: **New article** and **Import a configuration**.
 
@@ -326,7 +329,7 @@ Behavior:
 - **Configuration panel** (after Customize): one accordion section per prompt block (`Role`, `Task`, `Output`, `Context`), each with a `checked/total` badge. `Audience` and `Goal` sections are read-only here and link up to the setup bar — they come from the shared configuration, exactly as the spreadsheet copied them across tabs.
 - Each section has **+ Add your own line**: free text, stored on the blog (not the global library) unless the user clicks "Save to library".
 - Option rows with a description (tones, styles, blog types) show a small `ⓘ` that reveals it inline; no tooltips as the only carrier of information.
-- **Right pane**: monospace-free, comfortable reading width (~65ch), `line-height: 1.6`, scrollable, with the block that changed last briefly highlighted so the user sees cause and effect.
+- **Right pane**: monospace-free, full width of the pane (no ~65ch cap: a soft-wrapped bullet reads as a hard line break, and the author copies this text rather than reading it as prose), `line-height: 1.6`, scrollable, with the block that changed last briefly highlighted so the user sees cause and effect.
 - Sticky footer in the right pane: character count, rough token estimate (`chars / 4`), **Copy prompt**, and a format menu (Plain text · Markdown · Download `.md`).
 - On viewports < 1024 px the panes stack and the preview becomes a bottom sheet with a persistent "Preview prompt (1,240 chars)" bar.
 - Each section's `⋯` menu carries **Set as my default for this section** and **Reset to my default**. The phase header carries the same two actions for the whole phase, and the setup bar for the configuration. This is the cheap path to personal defaults: the author tunes a prompt until it is right, then promotes it in one click, without opening the Library.
@@ -360,10 +363,14 @@ type ISODate = string;
 interface AppState {
   schemaVersion: 1;
   orgProfile: Record<string, string>;   // key -> value, keys from data/org-profile.json
-  library: Library;                     // predefined content + user overrides
+  library: Library;                     // predefined content + user overrides — persisted from M3
   blogs: Blog[];
-  ui: { lastBlogId?: Id; lastPhaseId?: Id; theme: 'system' | 'light' | 'dark' };
+  ui: { lastBlogId?: Id; lastPhaseId?: Id; theme: 'system' | 'light' | 'dark' };  // theme from M4
 }
+// M1 persists { schemaVersion, orgProfile, blogs, ui } only: nothing edits the
+// library before M3, so it is read from /data at startup. Persisting a copy
+// earlier would freeze authors on the /data they first loaded. Adding `library`
+// in M3 is additive and needs no schemaVersion bump.
 
 // ---------- library ----------
 interface Library {
@@ -457,9 +464,13 @@ interface PhaseSection {
   key: 'role' | 'task' | 'create' | 'context' | 'audience' | 'goal' | string;
   label: string;
   prefix: string;                       // the line printed before the bullets
-  multiple: boolean;
+  prefixPlural?: string;                // used instead of `prefix` when the section renders more than one line (goals, §7.1)
+  multiple?: boolean;                   // absent on injected sections, which have no options
   options?: Option[];
-  fromConfig?: 'audience' | 'goals';    // pulls from the blog configuration instead
+  fromConfig?: 'audience' | 'goals' | 'blogTypeStructure' | 'blogTypePreparation' | 'blogTypeChecklist';
+  requires?: string[];                  // section-level gate, same semantics as Option.requires
+  optional?: boolean;                   // an injected section the author can switch off
+  defaultOn?: true;                     // only `true` is supported: PhaseState records what is switched off
 }
 
 // ---------- per blog ----------
@@ -497,7 +508,8 @@ interface Selection {
 }
 
 interface PhaseState {
-  sections: Record<string, Selection>;
+  sections: Record<string, Selection>;          // sparse: a section without an entry follows the phase defaults
+  sectionsOff?: string[];                       // optional injected sections (`optional: true`) switched off
   presetId?: Id;                                // the preset last applied
   presetDiverged?: boolean;                     // selection edited since; shows "(modified)"
   customizeOpen?: boolean;                      // sticky per phase, see §3.3
@@ -514,7 +526,11 @@ interface PhaseState {
 
 ### 6.1 The `/data` files
 
-Already authored, generalized from the spreadsheet with Esri-specific wording replaced by placeholders. Counts: 13 audience roles, 14 audience facets, 17 goals, 50 tones (each with description and example), 11 styles, 13 blog types with 62 structure parts, 4 article-context dimensions, 5 phases, 16 presets. Options that were checked in the spreadsheet carry `"default": true`, so a fresh blog reproduces the spreadsheet's starting point.
+Already authored, generalized from the spreadsheet with Esri-specific wording replaced by placeholders. Counts: 13 audience roles, 14 audience facets, 17 goals, 50 tones (each with description and example), 11 styles, 13 blog types with 62 structure parts, 4 article-context dimensions, 5 phases, 16 presets. Options that were checked in the spreadsheet carry `"default": true`, so a fresh blog reproduces the spreadsheet's starting point. That applies to the configuration lists too — audience roles, audience facet options, goals, tones, styles — and is where a new blog's setup gets its pre-filled answers (§1.1 Flow A, step 3).
+
+Every option in every list carries an explicit, permanent `id`, audience facet options included: selections are persisted, so an id derived from the text would break saved blogs on the first typo fix.
+
+`data/manifest.json` lists the phase files in tab order. The browser cannot list a directory, so a new phase file is loaded only once it is named there; `scripts/validate-data.py` fails if the manifest and the files on disk disagree.
 
 Two tone duplicates in the source (`Warm`, `Humorous`) were merged into one entry each with the descriptions combined. Typos were corrected (`Perfomance` → `Performance`, `Easiness of integration` → `Ease of integration`, `mayor concerns` → `major concerns`, `It's` → `Its` where possessive).
 
@@ -536,12 +552,14 @@ Resolution order for substitutable keys:
 2. intrinsic values from the blog
 3. `appState.orgProfile[key]`
 
+`{{topic}}` falls back to the blog title when the topic is empty: Flow A never asks for a topic, and default options use it.
+
 Behavior when a key resolves empty:
 
 | Field | Behavior |
 |---|---|
 | `requires: ["company"]` | Option is **hidden** from the UI entirely. "Increase {{company}}'s reputation" is meaningless without a company. |
-| `softRequires: ["domain"]` | Option is **shown**; the placeholder and its immediate connective are dropped. `"Simplify {{domain}} and product-specific jargon"` → `"Simplify product-specific jargon"`. |
+| `softRequires: ["domain"]` | Option is **shown**; the placeholder and its immediate connective are dropped. `"Simplify {{domain}} and product-specific jargon"` → `"Simplify product-specific jargon"`. The rule removes `{{key}}`, a possessive `'s`, and a directly following ` and`, ` or` or comma — nothing before it — so use `softRequires` only where the remaining text still reads as an instruction. `"Familiar with {{domain}}"` does not, which is why it uses `requires`. |
 | Neither | The literal `{{key}}` is rendered in the preview with a yellow underline, and the preview footer shows `1 unresolved placeholder — fill it in Publication context`. Copy is still allowed (an author may want to fill it in by hand). |
 
 Multi-value placeholders (`{{tones}}`, `{{styles}}`, `{{values}}`) join with `, ` and no Oxford comma, matching the spreadsheet.
@@ -686,11 +704,13 @@ Rules:
 - **Section order is fixed** by the phase definition (Role → Task → Output → Context → Audience → Goal). It is a deliberately rigid structure: the spreadsheet's prompts work because the model always receives role before task before constraints.
 - **Empty sections disappear.** No `Act as a:` with nothing under it.
 - **Audience assembly** (`fromConfig: 'audience'`): roles first, one bullet each, then one bullet per used facet rendered through its `lineTemplate` (`"Its major concerns are: Ease of integration, Learning curve"`).
-- **Goals are ordered, and the order means something.** The first selected goal is the primary one; the prefix reads *"And remember the goals of the article, in order of importance:"* when more than one is selected. Ordering carries the distinction without inventing syntax the model has to parse. The UI exposes it as drag-to-reorder plus a **Make primary** action.
+- **Goals are ordered, and the order means something.** The first selected goal is the primary one; the prefix reads *"And remember the goals of the article, in order of importance:"* when more than one is selected. Ordering carries the distinction without inventing syntax the model has to parse. The UI exposes it as drag-to-reorder plus a **Make primary** action (M3; in M1 the order is the order of selection). The plural prefix is the section's `prefixPlural`, authored in `/data` like every other prompt string.
 - **No trailing commas.** The spreadsheet produced artifacts like `"Casual, Informative, Professional,"`; the app joins cleanly.
 - Sentence-final periods are not added. Option texts are authored without them, matching the source.
 
 ### 7.2 Example output (Phase 2, defaults, empty Publication context)
+
+Generated by the engine, not written by hand: it is the Phase 2 snapshot in `src/features/prompt/__snapshots__/assemble.test.ts.snap`. When `/data` changes, update the snapshot and copy it here.
 
 ```
 Attached you have a draft blog article.
@@ -704,6 +724,7 @@ Help me to review the article and:
 - Provide constructive feedback, but do not rewrite it
 - Identify gaps in the content and suggest improvements
 - Look for anything that could be considered overly promotional, commercial, or salesy
+- Evaluate whether the content reflects what is genuinely distinctive about problems, and explain why or why not
 - Find possible coherence problems
 
 The output should be:
@@ -714,7 +735,6 @@ The output should be:
 Keep in mind the following context:
 - The tone of the article should be: Casual, Informative, Professional, Objective, Friendly, Authoritative
 - The style of the article should be: Technical, Informative, Argumentative, Expository
-- The content should resonate with the audience's needs, concerns, and context
 
 About the audience of this article:
 - Software developer specialists
@@ -727,6 +747,8 @@ About the audience of this article:
 And also that the ultimate goal of the article is:
 - Encourage trying
 ```
+
+Two lines show the empty-context rules at work: `Encourage trying {{product}}` loses its placeholder (`softRequires`), and the `x-journey`/`x-cta` context lines are absent because no journey phase or call to action is set (`requires`).
 
 ### 7.3 Copy and export of the prompt
 

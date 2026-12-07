@@ -72,13 +72,23 @@ npm run validate:data  # data/** relationship checks, also runs in CI
 data/                   predefined content: audiences, goals, tones, styles,
                         blog types, and the five phases. Human-reviewable, fetched
                         at runtime, editable by forks without a rebuild
+data/manifest.json      the phase files to load, in tab order (a browser cannot
+                        list a directory; the validator checks it against disk)
 docs/knowhow/           accumulated judgment: pitfalls, taste, rejected approaches
 docs/plans/             the milestone in flight, as checkboxes
 scripts/validate-data.py  cross-file checks, no dependencies, runs without a build
 src/app/calcite.ts      the only place Calcite elements are registered
 src/app/calcite-assets.ts  sets the asset path; must stay a separate module
-src/app/AppShell.tsx    the §3.3 layout
-src/lib/                placeholder resolution, storage, hooks
+src/app/App.tsx         root: loads data/, storage banners, list vs workspace
+src/app/Workspace.tsx   the §3.3 layout: phase tabs, Customize panel, prompt
+src/app/store.ts        zustand store + debounced localStorage persistence
+src/data-schema/        zod schemas for data/ and the Library they build
+src/features/blogs/     blogs list, new-article and delete dialogs
+src/features/config/    setup editor and summary bar, shipped config defaults
+src/features/phases/    Customize panel (option blocks, blog type, switches)
+src/features/prompt/    assembly engine, placeholder resolution, prompt view
+src/lib/                state types + zod, storage, data loading, hooks
+src/test/               test helpers (reads the real data/ from disk)
 SPEC.md                 source of truth for requirements
 ```
 
@@ -142,6 +152,9 @@ From M1, state lives in a zustand store persisted to one `localStorage` key, and
 | `color-scheme: normal` | Reads as "auto" | Resolves to light | Calcite's stylesheet sets `:root { color-scheme: light }` |
 | `--calcite-shell-panel-min-width` | Cited in older material | Does not exist | Use `--calcite-shell-panel-width` + `--calcite-shell-panel-max-width` |
 | `fetch_esri_developer_doc` | Skill documents the parameter as `page_url` | Server 3.3.1 accepts `url` | Trust the server's own `tools/list` |
+| `calcite-combobox allow-custom-values` | Not documented | On Enter, Calcite appends its own `calcite-combobox-item` to the light DOM. If React also renders the value from state, the item is duplicated | `OptionCombo` marks React's items `data-managed="true"` and removes the others after each change |
+| `data-*` on custom elements in React 19 | A bare `data-x` renders `data-x="true"` on native elements | Omitted entirely on custom elements | Pass a string: `data-x="true"` |
+| `calcite-dropdown` `trigger` slot | Older material and samples use it | Deprecated in 5.1 | Use `referenceElement` with the anchor's id or element |
 
 ---
 

@@ -23,6 +23,7 @@ paths: ["data/**"]
 
 - The source spreadsheet had duplicate tones (`Warm`, `Humorous`) and typos (`Perfomance`, `Easiness of integration`, `mayor concerns`). Fixed on import. If re-deriving anything from the sheet, re-check.
 - Audience facets that start with an empty `options` array (`familiarity`, `adjacent-categories`, `our-products`, `our-sdks`) are intentional: they are free-text until a domain pack fills them. Do not invent defaults for them.
+- **Use `softRequires` only where the text still reads as an instruction without the placeholder.** The resolver drops `{{key}}` and a directly following `and`/`or`/comma, nothing before it. `Familiar with {{domain}}` became "Familiar with" and `Facilitate the adoption of {{product}}` became "Facilitate the adoption of" — both shipped as defaults until M1 rendered them. Use `requires` instead. The cases are listed in `placeholders.test.ts`; add a line there when adding a `softRequires` option.
 
 ## Third-party material
 

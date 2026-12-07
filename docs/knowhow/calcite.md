@@ -20,6 +20,10 @@ paths: ["src/**", "*.css", "index.html", "package.json"]
 - **`setAssetPath` needs its own module** (`src/app/calcite-assets.ts`), imported before `calcite.ts`'s component imports. ES imports are hoisted, so the call placed above them in the same file still runs after them, and the components resolve their assets against the CDN default.
 - **`color-scheme: normal` means light, not "auto".** Calcite's own stylesheet sets `:root { color-scheme: light }`; following the operating system takes an explicit `:root { color-scheme: light dark }`. Tokens are `light-dark()` pairs resolved from the computed value.
 - **The React typings enforce accessibility props.** With `/// <reference types="@esri/calcite-components/types/react" />` in `src/dependencies.ts`, missing `label` on `calcite-chip` is a compile error rather than a silent a11y gap. Without the reference there are no JSX types at all.
+- **`calcite-combobox allow-custom-values` adds its own item** to the light DOM when the author presses Enter. If React also renders that value from state, it appears twice. `OptionCombo` marks React's items `data-managed="true"` and removes the rest after each change. Verified on 5.2.2.
+- **React 19 omits a bare boolean `data-*` on custom elements** (`<calcite-x data-foo />` renders nothing). Pass a string, `data-foo="true"`. The combobox fix above silently removed every item until this was spotted.
+- **A Calcite event fired in the same commit that changes a prop reaches the previous handler.** `useCalciteEvent` re-binds in an effect, after the event has already been dispatched. Seeding a dialog's fields from `calciteDialogBeforeOpen` read the old `blog`; remounting the dialog with a `key` per opening fixed it. Do not read props in an open/close handler that the same render triggers.
+- **`calcite-dropdown`'s `trigger` slot is deprecated since 5.1.** Anchor with `referenceElement` (id or element).
 
 ## Rejected
 
