@@ -109,6 +109,69 @@
       ]
     },
     {
+      "id": "type-capability-intro",
+      "text": "Product or capability introduction",
+      "shortDescription": "For introducing a product, feature or capability and what it is genuinely good at.",
+      "description": "Introduces a product, feature or capability and its strengths: what it is, what you can build with it, why you would pick it, and who already uses it. Distinct from an in-depth explanation, which defines a concept rather than presenting something you built.",
+      "useWhen": "Launching or re-introducing a capability, or positioning it as a serious option for readers evaluating alternatives.",
+      "exampleTopics": [
+        "What is {{product}} and what can you build with it?",
+        "Introducing {{topic}}: why we built it and who it is for",
+        "{{product}} for {{domain}} teams: a practical introduction"
+      ],
+      "structure": [
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Keep it to 100-200 words",
+            "Say why this matters now",
+            "Say who it applies to — which roles, industries, or parts of an industry",
+            "State exactly what the article will cover"
+          ]
+        },
+        {
+          "part": "What it is",
+          "guidance": [
+            "A short definition, 50 to 60 words",
+            "Resist the feature list here; one clear sentence beats five"
+          ]
+        },
+        {
+          "part": "What you can build with it",
+          "guidance": [
+            "Frame as problems solved, not features shipped",
+            "One concrete use case per audience or industry",
+            "Cover the different platforms it applies to, if that varies",
+            "Be explicit about the limitations — what it does not solve"
+          ]
+        },
+        {
+          "part": "Why use it",
+          "guidance": [
+            "The technical differentiators, stated as claims a skeptic could check",
+            "Pick the two or three that matter most rather than listing everything"
+          ]
+        },
+        {
+          "part": "Who is already using it",
+          "guidance": [
+            "Real examples of apps, teams or industries",
+            "Name the outcome, not just the logo"
+          ]
+        },
+        {
+          "part": "How to get started",
+          "guidance": [
+            "The libraries, APIs or tools needed",
+            "A specific first tutorial or guide to follow",
+            "One clear call to action"
+          ]
+        }
+      ],
+      "sources": [],
+      "origin": "default"
+    },
+    {
       "id": "type-how-to",
       "text": "Step-by-step / how-to guide",
       "shortDescription": "For guiding readers through a specific workflow or feature.",
@@ -555,6 +618,72 @@
       ]
     },
     {
+      "id": "type-infographic",
+      "text": "Infographic post",
+      "shortDescription": "For a post where a single visual carries the explanation.",
+      "description": "The infographic does most of the talking and takes up most of the body. The copy exists to set the visual up, to elaborate where a line or two in the image is not enough, and to give search engines text to read.",
+      "useWhen": "Explaining a complex or frequently asked topic where a diagram beats prose, and where the visual is worth linking to on its own.",
+      "exampleTopics": [
+        "{{topic}} explained in one diagram",
+        "The anatomy of a {{topic}}, visualized",
+        "{{topic}}: the five numbers that matter"
+      ],
+      "structure": [
+        {
+          "part": "Introduction",
+          "guidance": [
+            "100 to 200 words leading up to the visual",
+            "Why the topic matters",
+            "Who, or which industry, it applies to",
+            "What the infographic covers"
+          ]
+        },
+        {
+          "part": "The infographic",
+          "guidance": [
+            "The visual itself, carrying the bulk of the explanation",
+            "Alt text that describes the content, not just the title",
+            "Make it worth linking to on its own"
+          ]
+        },
+        {
+          "part": "What this means for you (optional)",
+          "guidance": [
+            "Only if the image genuinely needs elaboration",
+            "Expand the statistics, examples or steps that a caption could not carry",
+            "Repeat the key wording as text so it is searchable and accessible",
+            "Skip this part entirely when the visual stands on its own"
+          ]
+        },
+        {
+          "part": "Closing",
+          "guidance": [
+            "Summarize what the visual implies for the reader"
+          ]
+        },
+        {
+          "part": "Call to action",
+          "guidance": [
+            "One clear next step"
+          ]
+        }
+      ],
+      "checklist": [
+        "Does the copy set the infographic up using the same wording that appears in it?",
+        "If the visual needed elaboration, is it below the image rather than inside it?",
+        "Does the image have descriptive alt text?",
+        "Are the examples and statistics accurate, and are the sources cited and linked?",
+        "Has it been proofread?"
+      ],
+      "sources": [
+        {
+          "name": "HubSpot — infographic blog post guidance",
+          "url": "https://www.hubspot.com/infographic-templates"
+        }
+      ],
+      "origin": "default"
+    },
+    {
       "id": "type-storytelling",
       "text": "Storytelling",
       "shortDescription": "For developer storytelling: inspiring and arousing interest in newcomers to the field.",
@@ -566,6 +695,13 @@
         "Why we deleted 40% of our codebase"
       ],
       "structure": [
+        {
+          "part": "Preparation (before writing)",
+          "guidance": [
+            "Interview the people who lived it — see the interview questions for this blog type",
+            "Identify the character, the conflict and the resolution before drafting"
+          ]
+        },
         {
           "part": "Before",
           "guidance": [
@@ -618,6 +754,29 @@
           "name": "Design a Better Business — Storytelling Canvas (CC BY-SA 4.0)",
           "url": "https://designabetterbusiness.com"
         }
+      ],
+      "preparation": {
+        "label": "Interview questions",
+        "help": "Ask these before writing. A story written without them becomes a feature list with adjectives.",
+        "questions": [
+          "What is your name and title?",
+          "What does your team or company do, and what problem are you solving? What is the mission?",
+          "Who is the audience for your product, and in which industries?",
+          "How big is the problem you are solving? What is the impact when it goes unsolved?",
+          "How are your users actually using what you built?",
+          "Why did you decide to focus on this problem?",
+          "What technical problems did you hit along the way?",
+          "Why are those problems hard? Technical detail is welcome here.",
+          "Which technologies did you use, and why those and not the alternatives?",
+          "What do you like most about them? What would you change?",
+          "What would you do differently if you started again?"
+        ]
+      },
+      "craft": [
+        "Why before how before what",
+        "Character, conflict, resolution. Conflict does not mean drama: it is whatever drives the story and makes the reader lean in",
+        "Pick the point of view deliberately — see the Point of view setting",
+        "Name the emotion you want the reader to leave with: interest, excitement, relief, satisfaction, surprise, nostalgia"
       ]
     }
   ],

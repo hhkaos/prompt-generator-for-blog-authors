@@ -31,7 +31,8 @@ All options live in reviewable JSON under [`data/`](data/) — no option text is
 | [`data/goals.json`](data/goals.json) | 17 article goals |
 | [`data/tones.json`](data/tones.json) | 50 tones, each with a description and an example |
 | [`data/styles.json`](data/styles.json) | 11 writing styles with descriptions |
-| [`data/blog-types.json`](data/blog-types.json) | 11 blog types with descriptions, "use when", example topics, and a full section-by-section structure (50 parts) |
+| [`data/blog-types.json`](data/blog-types.json) | 13 blog types with descriptions, "use when", example topics, and a full section-by-section structure (62 parts) |
+| [`data/article-context.json`](data/article-context.json) | Journey phase, call to action, point of view, related content |
 | [`data/phases/`](data/phases/) | The five phases, every selectable prompt line, and 3 presets per phase |
 | [`data/org-profile.json`](data/org-profile.json) | The `{{placeholder}}` definitions |
 

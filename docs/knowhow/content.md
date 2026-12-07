@@ -29,6 +29,12 @@ paths: ["data/**"]
 - What is reusable from them is the **sequence of sections**, rewritten in our own words and credited in each blog type's `sources`. See `SPEC.md` §14.4 for the CC BY-SA caveat on the Storytelling Canvas.
 - `sources` is shown in the Library and **never** rendered into a prompt.
 
+## Principles worth not losing
+
+- **Educate the reader about their problem, not only about the solution.** The sharpest line inherited from the author's earlier templates. An article that only explains what you built reads as marketing however technical it is. On by default in Ideation, checkable in Phase 2.
+- **A developer story needs an interview before it needs a draft.** `type-storytelling.preparation` carries the questions. Without them the story becomes a feature list with adjectives.
+- **Ask for the limitations.** `type-capability-intro` requests what the thing does *not* solve; that is what makes the rest credible.
+
 ## Rejected
 
 - **Keeping Esri/ArcGIS wording in the defaults** — replaced by placeholders so the app is vendor-neutral out of the box and as specific as the spreadsheet once Publication context is filled.

@@ -211,6 +211,7 @@ Adaptive behavior below ~800 px, following the samples: switch the Shell Panel's
 ├─ data/                      # predefined content, human-reviewable (already written)
 │  ├─ org-profile.json        # placeholder definitions
 │  ├─ audience.json           # roles + 14 optional facets
+│  ├─ article-context.json    # journey phase, call to action, point of view, related content
 │  ├─ goals.json              # 17 article goals
 │  ├─ tones.json              # 50 tones, each with description + example
 │  ├─ styles.json             # 11 styles, each with description
@@ -425,6 +426,9 @@ interface BlogType {
   warning?: string;
   exampleTopics: string[];                   // may contain {{placeholders}}
   structure: { part: string; guidance: string[] }[];
+  checklist?: string[];                      // pre-publish checks, surfaced in Phase 5
+  preparation?: { label: string; help: string; questions: string[] };
+  craft?: string[];
   sources?: { name: string; url: string }[]; // shown in the Library, never in the prompt
   origin: 'default' | 'custom';
 }
@@ -466,6 +470,10 @@ interface Blog {
 
 interface BlogConfig {
   audienceRoles: Selection;
+  journeyPhase?: Id;
+  cta: Selection;
+  pointOfView?: Id;
+  relatedContent: Record<string, string[]>;   // sub-field id -> free text entries
   audienceFacets: Record<string, Selection>;   // facet id -> selection; absent = facet not used
   goals: Selection;
   tones: Selection;
@@ -498,7 +506,7 @@ interface PhaseState {
 
 ### 6.1 The `/data` files
 
-Already authored, generalized from the spreadsheet with Esri-specific wording replaced by placeholders. Counts: 13 audience roles, 14 audience facets, 17 goals, 50 tones (each with description and example), 11 styles, 11 blog types with 50 structure parts, 5 phases, 15 presets (3 per phase). Options that were checked in the spreadsheet carry `"default": true`, so a fresh blog reproduces the spreadsheet's starting point.
+Already authored, generalized from the spreadsheet with Esri-specific wording replaced by placeholders. Counts: 13 audience roles, 14 audience facets, 17 goals, 50 tones (each with description and example), 11 styles, 13 blog types with 62 structure parts, 4 article-context dimensions, 5 phases, 16 presets. Options that were checked in the spreadsheet carry `"default": true`, so a fresh blog reproduces the spreadsheet's starting point.
 
 Two tone duplicates in the source (`Warm`, `Humorous`) were merged into one entry each with the descriptions combined. Typos were corrected (`Perfomance` → `Performance`, `Easiness of integration` → `Ease of integration`, `mayor concerns` → `major concerns`, `It's` → `Its` where possessive).
 
@@ -574,7 +582,13 @@ The shipped layer is read-only and always recoverable, which is what makes exper
 
 ### 6.4 Blog type structures
 
-Each of the 11 blog types carries a `structure`: an ordered list of parts (Title, Introduction, Body, Conclusion, and type-specific ones such as *Meet the subject*, *Myths*, *Follow-up questions*), each with concrete guidance. 50 parts across the 11 types.
+Each of the 13 blog types carries a `structure`: an ordered list of parts (Title, Introduction, Body, Conclusion, and type-specific ones such as *Meet the subject*, *Myths*, *Follow-up questions*), each with concrete guidance. 62 parts across the 13 types.
+
+Three types carry more than a structure:
+
+- **Storytelling** has `preparation`: eleven interview questions to ask the people who lived the story before writing a word, plus `craft` notes (why before how before what; character, conflict, resolution). Ideation can output the interview questions themselves — see the **Interview guide** preset. A developer story written without the interview becomes a feature list with adjectives.
+- **Infographic post** has a `checklist` of pre-publish checks, which Phase 5 can be asked to run.
+- **Product or capability introduction** is new in this revision: the 11 original types had no shape for *"here is a thing we built, and what it is genuinely good at"*. Its structure separates what it is, what you can build with it, why you would pick it, and who already uses it — and asks explicitly for the limitations, which is the part that makes the rest credible.
 
 This changes what the Ideation phase can ask for. Naming a type — *"an outline following the structure of a 'Case study' blog type"* — relies on the model's own idea of what that means. Injecting the structure removes the guesswork:
 
@@ -595,7 +609,20 @@ Phase 1 therefore has a `structure` section (`fromConfig: 'blogTypeStructure'`),
 
 The structures are adapted from publicly documented blog post templates — Backlinko, Semrush, Ahrefs, and the Storytelling Canvas by Design a Better Business — credited per type in `sources`, which the Library shows and the prompt never includes. **Only the section sequences are reused; all wording is original and no source image is redistributed.** See §14.4.
 
-### 6.5 Optional domain packs (nice-to-have, post-v1)
+### 6.5 Article context
+
+Four optional dimensions in `data/article-context.json`, all off until the author fills them. Each adds one line to the CONTEXT block of the phases where it is relevant, and each exists because its absence produces a predictable failure:
+
+| Dimension | Prevents |
+|---|---|
+| **Reader's journey phase** — awareness · consideration · decision · onboarding · retention and advocacy | An article pitched at someone comparing two options when the reader does not yet know the problem has a name. Each option carries a description of what that phase demands. |
+| **Call to action** — single-select in practice, free text allowed | An article that ends without asking for anything, or that asks for three things at once. Phase 5 can check that the CTA follows from the article rather than being bolted on. |
+| **Point of view** — *I* · *you* · *they* | The drift that makes a piece feel unedited. *I* carries a hard-won lesson, *you* carries a guide, *they* carries someone else's story. Phase 4 can check consistency. |
+| **Related content** — prerequisites, follow-ups, our related content, competing content, community questions | An article that floats free of everything else published. Also feeds Ideation: knowing what competitors already cover is how you find the gap. |
+
+One review line earns its own mention because it encodes the sharpest principle in the source material: **"Educate the reader about their problem, not only about the solution."** It is on by default in Ideation and available as a Phase 2 check. An article that only explains what you built reads as marketing no matter how technical it is.
+
+### 6.6 Optional domain packs (nice-to-have, post-v1)
 
 The audience facets `familiarity`, `adjacent-categories`, `our-products`, `our-sdks` start empty with a free-text field. A **domain pack** is just an export file containing pre-filled lists for those facets, so a team can share "our ecosystem" in one import. Ship one example pack (`examples/geospatial-pack.json`) carrying the original spreadsheet's GIS values, as documentation of the mechanism.
 
@@ -633,6 +660,7 @@ Rules:
 - **Section order is fixed** by the phase definition (Role → Task → Output → Context → Audience → Goal). It is a deliberately rigid structure: the spreadsheet's prompts work because the model always receives role before task before constraints.
 - **Empty sections disappear.** No `Act as a:` with nothing under it.
 - **Audience assembly** (`fromConfig: 'audience'`): roles first, one bullet each, then one bullet per used facet rendered through its `lineTemplate` (`"Its major concerns are: Ease of integration, Learning curve"`).
+- **Goals are ordered, and the order means something.** The first selected goal is the primary one; the prefix reads *"And remember the goals of the article, in order of importance:"* when more than one is selected. Ordering carries the distinction without inventing syntax the model has to parse. The UI exposes it as drag-to-reorder plus a **Make primary** action.
 - **No trailing commas.** The spreadsheet produced artifacts like `"Casual, Informative, Professional,"`; the app joins cleanly.
 - Sentence-final periods are not added. Option texts are authored without them, matching the source.
 

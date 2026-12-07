@@ -118,6 +118,22 @@
         {
           "id": "t-scope",
           "text": "Tell me whether the scope is right, or whether this should be split into more than one article"
+        },
+        {
+          "id": "t-problem-not-solution",
+          "text": "Check whether the article educates the reader about their problem, or only promotes the solution"
+        },
+        {
+          "id": "t-journey-fit",
+          "text": "Check whether the depth and framing match where the reader is in their journey"
+        },
+        {
+          "id": "t-cta-fit",
+          "text": "Check whether the call to action follows from the article, or is bolted on"
+        },
+        {
+          "id": "t-prerequisites",
+          "text": "Identify knowledge the article assumes but never states, and what a reader should have read first"
         }
       ]
     },
@@ -187,6 +203,29 @@
         {
           "id": "x-no-invent",
           "text": "Any claim you make must be supported by a quote from the attached text. Do not invent"
+        },
+        {
+          "id": "x-journey",
+          "text": "{{journey_phase}}",
+          "requires": [
+            "journey_phase"
+          ],
+          "default": true
+        },
+        {
+          "id": "x-cta",
+          "text": "{{cta}}",
+          "requires": [
+            "cta"
+          ],
+          "default": true
+        },
+        {
+          "id": "x-related",
+          "text": "{{related_content}}",
+          "requires": [
+            "related_content"
+          ]
         }
       ]
     },

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "article-context",
+  "label": "Article context",
+  "help": "Optional dimensions that change how an article should be written, beyond audience and goal.",
+  "dimensions": [
+    {
+      "id": "journey-phase",
+      "label": "Reader's journey phase",
+      "help": "Where the reader is in deciding. A reader who does not know the problem exists needs a different article than one comparing two options.",
+      "lineTemplate": "The reader is in the {{values}} phase of their journey",
+      "multiple": false,
+      "options": [
+        {
+          "id": "phase-awareness",
+          "text": "awareness",
+          "description": "Does not yet know the problem has a name or a solution. Educate on the problem, not the product."
+        },
+        {
+          "id": "phase-consideration",
+          "text": "consideration",
+          "description": "Knows the problem and is exploring approaches. Compare honestly, show trade-offs."
+        },
+        {
+          "id": "phase-decision",
+          "text": "decision",
+          "description": "Choosing between specific options. Be concrete: limits, pricing, migration effort."
+        },
+        {
+          "id": "phase-onboarding",
+          "text": "onboarding",
+          "description": "Has decided and is trying to get it working. Remove friction, anticipate errors."
+        },
+        {
+          "id": "phase-retention",
+          "text": "retention and advocacy",
+          "description": "Already uses it. Deepen mastery and give them something worth sharing."
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "label": "Call to action",
+      "help": "What you want the reader to do after reading. One primary CTA works better than three.",
+      "lineTemplate": "The call to action is: {{values}}",
+      "multiple": true,
+      "freeTextFirst": true,
+      "options": [
+        {
+          "id": "cta-try",
+          "text": "try it themselves, following a linked starting point"
+        },
+        {
+          "id": "cta-docs",
+          "text": "read the documentation on this topic"
+        },
+        {
+          "id": "cta-subscribe",
+          "text": "subscribe for the rest of the series"
+        },
+        {
+          "id": "cta-comment",
+          "text": "reply with their own experience"
+        },
+        {
+          "id": "cta-share",
+          "text": "share the article with a colleague who has this problem"
+        },
+        {
+          "id": "cta-community",
+          "text": "join the community and ask questions there"
+        },
+        {
+          "id": "cta-feedback",
+          "text": "give feedback on the approach described"
+        },
+        {
+          "id": "cta-contact",
+          "text": "get in touch with the team"
+        }
+      ]
+    },
+    {
+      "id": "point-of-view",
+      "label": "Point of view",
+      "help": "Whose experience the article is told through. Changes the whole piece, not just a few sentences.",
+      "lineTemplate": "Write it from the \"{{values}}\" point of view",
+      "multiple": false,
+      "options": [
+        {
+          "id": "pov-i",
+          "text": "I",
+          "description": "The author's own experience: a challenge, an obsession, a lesson learned. Signals \"I have been there too\". Best for hard-won technical lessons."
+        },
+        {
+          "id": "pov-you",
+          "text": "you",
+          "description": "Focused on the reader's pain points, goals and constraints. Shows empathy. Best for guides and how-tos."
+        },
+        {
+          "id": "pov-they",
+          "text": "they",
+          "description": "Someone else's story, told by you. Best for case studies and customer stories."
+        }
+      ]
+    },
+    {
+      "id": "related-content",
+      "label": "Related content",
+      "help": "Context that makes an article fit into a body of work instead of standing alone.",
+      "multiple": true,
+      "freeTextFirst": true,
+      "subFields": [
+        {
+          "id": "prerequisites",
+          "label": "Recommended reading before this",
+          "lineTemplate": "Readers are expected to have read or know: {{values}}"
+        },
+        {
+          "id": "followups",
+          "label": "Recommended reading after this",
+          "lineTemplate": "This article should lead readers towards: {{values}}"
+        },
+        {
+          "id": "our-related",
+          "label": "Our related content",
+          "lineTemplate": "We have already published related content: {{values}}"
+        },
+        {
+          "id": "competitive",
+          "label": "Competing content on this topic",
+          "lineTemplate": "Competing content already covering this topic: {{values}}"
+        },
+        {
+          "id": "community-questions",
+          "label": "Community questions on this topic",
+          "lineTemplate": "Questions the community is asking about this topic: {{values}}"
+        }
+      ]
+    }
+  ]
+}

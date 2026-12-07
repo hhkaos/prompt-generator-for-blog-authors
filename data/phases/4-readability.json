@@ -112,6 +112,10 @@
         {
           "id": "t-length",
           "text": "Identify the sections that could be cut without losing value"
+        },
+        {
+          "id": "t-pov-consistency",
+          "text": "Check that the point of view stays consistent throughout"
         }
       ]
     },
@@ -163,6 +167,14 @@
           "requires": [
             "blog_name"
           ]
+        },
+        {
+          "id": "x-pov",
+          "text": "{{point_of_view}}",
+          "requires": [
+            "point_of_view"
+          ],
+          "default": true
         }
       ]
     },

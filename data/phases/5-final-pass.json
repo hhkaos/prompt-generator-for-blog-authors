@@ -110,6 +110,18 @@
         {
           "id": "t-alt-text",
           "text": "Check that every image has useful alt text and that headings form a valid hierarchy"
+        },
+        {
+          "id": "t-cite",
+          "text": "Check that every statistic, claim and quote cites and links its source"
+        },
+        {
+          "id": "t-cta-present",
+          "text": "Check there is one clear call to action, not three competing ones"
+        },
+        {
+          "id": "t-checklist",
+          "text": "Run the pre-publish checklist for this blog type, if it has one"
         }
       ]
     },
@@ -166,6 +178,14 @@
           "requires": [
             "blog_name"
           ]
+        },
+        {
+          "id": "x-cta",
+          "text": "{{cta}}",
+          "requires": [
+            "cta"
+          ],
+          "default": true
         }
       ]
     },

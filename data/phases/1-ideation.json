@@ -96,6 +96,14 @@
         {
           "id": "t-titles",
           "text": "Propose working titles for each idea"
+        },
+        {
+          "id": "t-competitive",
+          "text": "Tell me what competing content already covers this topic, and where the gap is"
+        },
+        {
+          "id": "t-journey",
+          "text": "Tell me which questions a reader in this journey phase still needs answered"
         }
       ]
     },
@@ -124,6 +132,14 @@
         {
           "id": "c-table",
           "text": "A table with each idea, its audience fit, and the effort it would take"
+        },
+        {
+          "id": "c-interview",
+          "text": "A set of interview questions to prepare this story, based on the questions suggested for this blog type"
+        },
+        {
+          "id": "c-titles",
+          "text": "Five candidate titles following this blog type's title guidance"
         }
       ]
     },
@@ -184,6 +200,43 @@
         {
           "id": "x-no-invent",
           "text": "Do not invent facts, product names, or capabilities. If you are unsure, say so"
+        },
+        {
+          "id": "x-journey",
+          "text": "{{journey_phase}}",
+          "requires": [
+            "journey_phase"
+          ],
+          "default": true
+        },
+        {
+          "id": "x-pov",
+          "text": "{{point_of_view}}",
+          "requires": [
+            "point_of_view"
+          ],
+          "default": true
+        },
+        {
+          "id": "x-cta",
+          "text": "{{cta}}",
+          "requires": [
+            "cta"
+          ],
+          "default": true
+        },
+        {
+          "id": "x-related",
+          "text": "{{related_content}}",
+          "requires": [
+            "related_content"
+          ],
+          "default": true
+        },
+        {
+          "id": "x-problem-not-solution",
+          "text": "Educate the reader about their problem, not only about the solution. The article should show genuine expertise in the reader's domain, not just promote what we built",
+          "default": true
         }
       ]
     },
@@ -279,6 +332,31 @@
           "x-tone",
           "x-style",
           "x-resonate"
+        ]
+      }
+    },
+    {
+      "id": "preset-ideation-interview-guide",
+      "name": "Interview guide",
+      "description": "Prepare a story before writing it: questions to ask the people who lived it.",
+      "sections": {
+        "role": [
+          "r-content-strategist",
+          "r-devrel",
+          "r-familiar"
+        ],
+        "task": [
+          "t-faq-pain",
+          "t-angles"
+        ],
+        "create": [
+          "c-interview",
+          "c-questions"
+        ],
+        "context": [
+          "x-pov",
+          "x-resonate",
+          "x-no-invent"
         ]
       }
     }
