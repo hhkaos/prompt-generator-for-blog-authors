@@ -269,7 +269,9 @@
         ],
         "context": [
           "x-tone",
-          "x-style"
+          "x-style",
+          "x-journey",
+          "x-cta"
         ]
       },
       "isShippedDefault": true

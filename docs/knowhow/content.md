@@ -9,7 +9,8 @@ paths: ["data/**"]
 - **All option text lives in `data/*.json`.** Never hardcode a prompt line in a component — forks are expected to customize by editing JSON, not TypeScript.
 - **Company, product, and domain references use `{{placeholders}}`**, declared in `data/org-profile.json`. `requires` hides the option when the value is empty; `softRequires` keeps the option and drops the fragment. See `SPEC.md` §6.2.
 - **Option ids are stable and permanent.** They are referenced by presets, author defaults, saved blogs, and exported files. Rename the `text`, never the `id`.
-- **Preset section lists must reference ids that exist in that phase.** Validated by script when authored; this belongs in the zod schema as a guardrail.
+- **Run `python3 scripts/validate-data.py` after touching `data/**`.** It enforces preset-id resolution, placeholder validity, the shipped-default/`default: true` equality, and that no option promises content the prompt does not inject. The equality drifted within hours of being documented — that is why it is a script and not a paragraph.
+- **Never let an option describe content that is not in the prompt.** "Based on the questions suggested for this blog type" with no questions injected makes the model invent them. Options that need injected content declare `pairsWith`.
 - Option text carries no trailing period and no trailing comma. The assembler adds the bullet and joins multi-values with `, `.
 
 ## Taste

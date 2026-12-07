@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "org-profile",
   "label": "Publication context",
-  "description": "Values injected wherever a {{placeholder}} appears in options, templates or prompts. Empty values make the owning option auto-hide, so the app stays vendor-neutral out of the box.",
+  "description": "Values injected wherever a a {placeholder} appears in options, templates or prompts. Empty values make the owning option auto-hide, so the app stays vendor-neutral out of the box.",
   "fields": [
     {
       "key": "company",

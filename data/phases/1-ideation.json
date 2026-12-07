@@ -135,11 +135,12 @@
         },
         {
           "id": "c-interview",
-          "text": "A set of interview questions to prepare this story, based on the questions suggested for this blog type"
+          "text": "A set of interview questions to prepare this story",
+          "pairsWith": "preparation"
         },
         {
           "id": "c-titles",
-          "text": "Five candidate titles following this blog type's title guidance"
+          "text": "Five candidate titles for this article"
         }
       ]
     },
@@ -154,6 +155,18 @@
       "optional": true,
       "defaultOn": true,
       "help": "Injects the full section-by-section structure of the selected blog type, not just its name."
+    },
+    {
+      "key": "preparation",
+      "label": "Interview questions",
+      "prefix": "Use these questions as the starting point, and add any you think are missing:",
+      "fromConfig": "blogTypePreparation",
+      "requires": [
+        "blog_type_preparation"
+      ],
+      "optional": true,
+      "defaultOn": true,
+      "help": "Injects the interview questions defined for the selected blog type. Only appears for types that define them."
     },
     {
       "key": "context",
@@ -278,7 +291,12 @@
           "x-tone",
           "x-style",
           "x-resonate",
-          "x-blog"
+          "x-blog",
+          "x-journey",
+          "x-pov",
+          "x-cta",
+          "x-related",
+          "x-problem-not-solution"
         ]
       },
       "isShippedDefault": true

@@ -512,10 +512,20 @@ Two tone duplicates in the source (`Warm`, `Humorous`) were merged into one entr
 
 ### 6.2 Placeholders
 
-Any option text may contain `{{key}}`. Resolution order:
+Any option text may contain `{{key}}`. There are three classes, and conflating them is how the resolver gets written wrong:
+
+| Class | Keys | Resolved from |
+|---|---|---|
+| **Profile** | `company`, `product`, `blog_name`, `domain`, `community_sources`, `doc_domains`, `competitors`, `style_guide` | `orgProfile`, overridable per blog |
+| **Intrinsic** | `topic`, `blog_type`, `tones`, `styles`, `reading_time`, `journey_phase`, `cta`, `point_of_view`, `related_content` | The blog's own configuration. The last four render through their dimension's `lineTemplate`, so the option text is just `{{cta}}` and the template supplies the sentence around it |
+| **Template-only** | `values` | Valid *only* inside a `lineTemplate`, where it stands for the selected values. An option text containing it is an authoring error |
+
+Plus two **condition keys** that are never substituted and appear only in `requires`, gating a section on whether the selected blog type provides that data: `blog_type_preparation`, `blog_type_checklist`.
+
+Resolution order for substitutable keys:
 
 1. `blog.config.overrides[key]`
-2. `blog` intrinsic values: `{{topic}}`, `{{blog_type}}`, `{{tones}}`, `{{styles}}`, `{{reading_time}}`
+2. intrinsic values from the blog
 3. `appState.orgProfile[key]`
 
 Behavior when a key resolves empty:
@@ -554,7 +564,7 @@ Three ship per phase, authored in `data/phases/*.json` under `presets`, with eve
 | 4 · Readability | Standard readability · Skimmer test · Plain English |
 | 5 · Final pass | Standard final pass · Fluff removal · Publish checklist |
 
-The first preset in each phase carries `isShippedDefault: true` and is exactly the set of options flagged `default: true` — one concept, not two, so there is no way for them to disagree.
+The first preset in each phase carries `isShippedDefault: true` and is exactly the set of options flagged `default: true` — one concept, not two, so there is no way for them to disagree. That equality is **enforced by `scripts/validate-data.py`**, not by discipline: it drifted within hours of being written, when new default options were added and the preset was not regenerated.
 
 The dropdown also offers **From another article…** (copy that phase's selection from an existing blog) and **Save current as preset…** (name the current selection; stored in `library.presets`, exportable, importable). Selecting a preset is a plain state replacement: the author can then open Customize and diverge, at which point the dropdown shows `Standard review (modified)`.
 
@@ -606,6 +616,14 @@ Follow this structure:
 ```
 
 Phase 1 therefore has a `structure` section (`fromConfig: 'blogTypeStructure'`), on by default whenever a blog type is selected and hidden when none is. It is a toggle, not a fixture: an author who wants the model to propose its own shape turns it off.
+
+The same mechanism carries the other per-type data, which is why **an option must never describe content the prompt does not contain**. An option reading *"based on the questions suggested for this blog type"* with no questions in the prompt is worse than no option at all — the model invents them. Options that depend on injected content declare `pairsWith`, and `scripts/validate-data.py` fails the build if the paired section does not exist:
+
+| Section | `fromConfig` | Appears when |
+|---|---|---|
+| `structure` | `blogTypeStructure` | A blog type is selected (Phase 1) |
+| `preparation` | `blogTypePreparation` | The type defines interview questions (Phase 1) |
+| `checklist` | `blogTypeChecklist` | The type defines a pre-publish checklist (Phase 5) |
 
 The structures are adapted from publicly documented blog post templates — Backlinko, Semrush, Ahrefs, and the Storytelling Canvas by Design a Better Business — credited per type in `sources`, which the Library shows and the prompt never includes. **Only the section sequences are reused; all wording is original and no source image is redistributed.** See §14.4.
 
@@ -969,3 +987,24 @@ What was taken is the *sequence of sections* each template describes — an idea
 One nuance worth recording: the Storytelling Canvas is licensed CC BY-SA 4.0, which is copyleft. A derivative of the canvas itself would have to be shared alike, which would conflict with this repository's license. The `type-storytelling` structure therefore takes only the narrative idea it shares with every storytelling framework — that a story moves an audience from a *before* state to an *after* state — expressed in this project's own terms, with attribution. If that is ever judged too close, the fix is to drop the `Before`/`After` parts, not to relicense the project.
 
 If you add reference material of your own, keep it in `assets/` (ignored) and record only the structure and the attribution in `data/`.
+
+---
+
+## 15. Validation
+
+`scripts/validate-data.py` — no dependencies, runs today without a build, and should run in CI from M0:
+
+```
+python3 scripts/validate-data.py
+```
+
+It checks what prose cannot enforce:
+
+- every `{{placeholder}}` is a known profile key, intrinsic, or template-only key, and `{{values}}` appears only inside a `lineTemplate`
+- every preset references option ids that exist in that phase
+- the shipped-default preset equals the `default: true` set, exactly
+- every option declaring `pairsWith` has its injecting section present
+- every section gated on a blog-type capability has at least one type providing it
+- no duplicate option ids within a section; every blog type has a structure
+
+From M1 the zod schemas cover the shape of the same files at runtime. This script stays because it enforces the *relationships between* files, which a per-file schema cannot see, and because it runs when the app will not build.

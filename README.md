@@ -50,6 +50,16 @@ Each phase opens showing a finished prompt, with a preset dropdown (*Standard re
 
 See [`SPEC.md`](SPEC.md) for the full design: user flows, data model, prompt assembly algorithm, presets and defaults, import conflict resolution, and milestones.
 
+## Validating the content
+
+After editing anything in `data/`:
+
+```bash
+python3 scripts/validate-data.py
+```
+
+No dependencies. It checks the relationships a per-file schema cannot see: preset references, placeholder validity, and that no prompt option promises content the prompt does not actually contain.
+
 ## Contributing to the content
 
 The most useful contribution is better content, not code: a missing audience facet, a blog type that is actually distinct, a review task that caught a real problem in one of your drafts. Those are one-line changes to a JSON file.

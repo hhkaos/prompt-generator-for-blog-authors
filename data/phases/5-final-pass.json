@@ -121,7 +121,8 @@
         },
         {
           "id": "t-checklist",
-          "text": "Run the pre-publish checklist for this blog type, if it has one"
+          "text": "Run the pre-publish checklist below and report any item that fails",
+          "pairsWith": "checklist"
         }
       ]
     },
@@ -150,6 +151,18 @@
           "default": true
         }
       ]
+    },
+    {
+      "key": "checklist",
+      "label": "Pre-publish checklist",
+      "prefix": "Pre-publish checklist for this blog type:",
+      "fromConfig": "blogTypeChecklist",
+      "requires": [
+        "blog_type_checklist"
+      ],
+      "optional": true,
+      "defaultOn": true,
+      "help": "Injects the checklist defined for the selected blog type. Only appears for types that define one."
     },
     {
       "key": "context",
@@ -225,7 +238,8 @@
           "c-suggestions"
         ],
         "context": [
-          "x-style"
+          "x-style",
+          "x-cta"
         ]
       },
       "isShippedDefault": true

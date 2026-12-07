@@ -215,7 +215,8 @@
           "c-section-by-section"
         ],
         "context": [
-          "x-tone"
+          "x-tone",
+          "x-pov"
         ]
       },
       "isShippedDefault": true
