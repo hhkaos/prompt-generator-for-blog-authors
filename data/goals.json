@@ -7,9 +7,9 @@
   "options": [
     { "id": "goal-concerns", "text": "Address the audience's major concerns" },
     { "id": "goal-inform", "text": "Inform and educate the audience on {{topic}}" },
-    { "id": "goal-try", "text": "Encourage trying {{product}}", "softRequires": ["product"] },
+    { "id": "goal-try", "text": "Encourage trying {{product}}", "softRequires": ["product"], "default": true },
     { "id": "goal-interest", "text": "Increase interest in {{topic}}" },
-    { "id": "goal-adoption", "text": "Facilitate the adoption of {{product}}", "softRequires": ["product"] },
+    { "id": "goal-adoption", "text": "Facilitate the adoption of {{product}}", "requires": ["product"] },
     { "id": "goal-useful", "text": "Provide useful information to developers" },
     { "id": "goal-grow", "text": "Help developers grow" },
     { "id": "goal-onboard", "text": "Convince and onboard the audience" },

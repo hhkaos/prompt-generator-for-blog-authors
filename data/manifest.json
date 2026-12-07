@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "manifest",
+  "description": "The phase files the app loads, in tab order. The browser cannot list a directory, so a new phase file is only picked up once it is named here; scripts/validate-data.py fails if the two disagree.",
+  "phases": [
+    "phases/1-ideation.json",
+    "phases/2-initial-review.json",
+    "phases/3-technical-accuracy.json",
+    "phases/4-readability.json",
+    "phases/5-final-pass.json"
+  ]
+}

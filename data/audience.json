@@ -6,11 +6,11 @@
     "help": "Who the article is written for. Pick one or more; add your own if none fits.",
     "multiple": true,
     "options": [
-      { "id": "role-dev", "text": "Software developer specialists" },
+      { "id": "role-dev", "text": "Software developer specialists", "default": true },
       { "id": "role-data", "text": "Data specialists (data engineers, machine learning specialists, ...)" },
-      { "id": "role-lowcode", "text": "Low-code / no-code developers" },
-      { "id": "role-planning", "text": "Planning & requirements analysis specialists (software architects, security engineers, business analysts, ...)" },
-      { "id": "role-it", "text": "IT & infrastructure specialists" },
+      { "id": "role-lowcode", "text": "Low-code / no-code developers", "default": true },
+      { "id": "role-planning", "text": "Planning & requirements analysis specialists (software architects, security engineers, business analysts, ...)", "default": true },
+      { "id": "role-it", "text": "IT & infrastructure specialists", "default": true },
       { "id": "role-design", "text": "Design specialists (UX designers, UI designers, ...)" },
       { "id": "role-dba", "text": "Database & cloud specialists (DBAs, cloud engineers, ...)" },
       { "id": "role-qa", "text": "Testing & quality assurance specialists (QA engineers, software testers, automation engineers, ...)" },
@@ -28,16 +28,16 @@
       "lineTemplate": "Its major concerns are: {{values}}",
       "multiple": true,
       "options": [
-        "Ease of integration",
-        "Learning curve",
-        "Team productivity",
-        "Performance",
-        "Price",
-        "Security & compliance",
-        "Vendor lock-in",
-        "Maintainability",
-        "Documentation quality",
-        "Scalability"
+        { "id": "concerns-ease-of-integration", "text": "Ease of integration", "default": true },
+        { "id": "concerns-learning-curve", "text": "Learning curve", "default": true },
+        { "id": "concerns-team-productivity", "text": "Team productivity", "default": true },
+        { "id": "concerns-performance", "text": "Performance", "default": true },
+        { "id": "concerns-price", "text": "Price", "default": true },
+        { "id": "concerns-security-compliance", "text": "Security & compliance" },
+        { "id": "concerns-vendor-lock-in", "text": "Vendor lock-in" },
+        { "id": "concerns-maintainability", "text": "Maintainability" },
+        { "id": "concerns-documentation-quality", "text": "Documentation quality" },
+        { "id": "concerns-scalability", "text": "Scalability" }
       ]
     },
     {
@@ -46,10 +46,10 @@
       "lineTemplate": "Its seniority is: {{values}}",
       "multiple": true,
       "options": [
-        "Entry level (0-2 years)",
-        "Mid level (2-5 years)",
-        "Senior (5-10 years)",
-        "Expert (+10 years)"
+        { "id": "seniority-entry-level-0-2-years", "text": "Entry level (0-2 years)" },
+        { "id": "seniority-mid-level-2-5-years", "text": "Mid level (2-5 years)" },
+        { "id": "seniority-senior-5-10-years", "text": "Senior (5-10 years)", "default": true },
+        { "id": "seniority-expert-10-years", "text": "Expert (+10 years)", "default": true }
       ]
     },
     {
@@ -65,28 +65,61 @@
       "label": "Development experience",
       "lineTemplate": "It is experienced developing in: {{values}}",
       "multiple": true,
-      "options": ["Web", "Frontend", "Backend", "Mobile", "Desktop", "Embedded", "Data pipelines"]
+      "options": [
+        { "id": "platforms-web", "text": "Web" },
+        { "id": "platforms-frontend", "text": "Frontend" },
+        { "id": "platforms-backend", "text": "Backend" },
+        { "id": "platforms-mobile", "text": "Mobile" },
+        { "id": "platforms-desktop", "text": "Desktop" },
+        { "id": "platforms-embedded", "text": "Embedded" },
+        { "id": "platforms-data-pipelines", "text": "Data pipelines" }
+      ]
     },
     {
       "id": "languages",
       "label": "Programming languages",
       "lineTemplate": "Knows how to write code in: {{values}}",
       "multiple": true,
-      "options": ["JavaScript", "TypeScript", "Python", "Java", "C#", "Kotlin", "Swift", "Go", "Rust", "SQL"]
+      "options": [
+        { "id": "languages-javascript", "text": "JavaScript" },
+        { "id": "languages-typescript", "text": "TypeScript" },
+        { "id": "languages-python", "text": "Python" },
+        { "id": "languages-java", "text": "Java" },
+        { "id": "languages-csharp", "text": "C#" },
+        { "id": "languages-kotlin", "text": "Kotlin" },
+        { "id": "languages-swift", "text": "Swift" },
+        { "id": "languages-go", "text": "Go" },
+        { "id": "languages-rust", "text": "Rust" },
+        { "id": "languages-sql", "text": "SQL" }
+      ]
     },
     {
       "id": "frameworks",
       "label": "Frameworks",
       "lineTemplate": "Experienced with the following frameworks: {{values}}",
       "multiple": true,
-      "options": ["React", "Angular", "Svelte", "Vue.js", "Next.js", "Node.js", ".NET", "Spring"]
+      "options": [
+        { "id": "frameworks-react", "text": "React" },
+        { "id": "frameworks-angular", "text": "Angular" },
+        { "id": "frameworks-svelte", "text": "Svelte" },
+        { "id": "frameworks-vue-js", "text": "Vue.js" },
+        { "id": "frameworks-next-js", "text": "Next.js" },
+        { "id": "frameworks-node-js", "text": "Node.js" },
+        { "id": "frameworks-dotnet", "text": ".NET" },
+        { "id": "frameworks-spring", "text": "Spring" }
+      ]
     },
     {
       "id": "leadership",
       "label": "Leadership / management role",
       "lineTemplate": "Has a leadership / management role: {{values}}",
       "multiple": true,
-      "options": ["Tech lead (lead engineer)", "Engineering manager", "Head of engineering", "Individual contributor"]
+      "options": [
+        { "id": "leadership-tech-lead-lead-engineer", "text": "Tech lead (lead engineer)" },
+        { "id": "leadership-engineering-manager", "text": "Engineering manager" },
+        { "id": "leadership-head-of-engineering", "text": "Head of engineering" },
+        { "id": "leadership-individual-contributor", "text": "Individual contributor" }
+      ]
     },
     {
       "id": "adjacent-categories",
@@ -114,21 +147,20 @@
       "freeTextFirst": true,
       "options": []
     },
-    {
-      "id": "competitors",
-      "label": "Familiarity with comparable products",
-      "lineTemplate": "Is also familiar with: {{values}}",
-      "multiple": true,
-      "freeTextFirst": true,
-      "optionsFromProfile": "competitors"
-    },
+    { "id": "competitors", "label": "Familiarity with comparable products", "lineTemplate": "Is also familiar with: {{values}}", "multiple": true, "freeTextFirst": true, "optionsFromProfile": "competitors" },
     {
       "id": "customer-relationship",
       "label": "Relationship with us",
       "lineTemplate": "Its relationship with {{company}} is: {{values}}",
       "requires": ["company"],
       "multiple": true,
-      "options": ["Customers", "Prospects", "Partners", "Former customers", "Not customers"]
+      "options": [
+        { "id": "customer-relationship-customers", "text": "Customers" },
+        { "id": "customer-relationship-prospects", "text": "Prospects" },
+        { "id": "customer-relationship-partners", "text": "Partners" },
+        { "id": "customer-relationship-former-customers", "text": "Former customers" },
+        { "id": "customer-relationship-not-customers", "text": "Not customers" }
+      ]
     },
     {
       "id": "open-source",
@@ -136,10 +168,10 @@
       "lineTemplate": "Its relationship with open source: {{values}}",
       "multiple": true,
       "options": [
-        "Uses it",
-        "Understands and believes in its benefits",
-        "Contributes to it",
-        "Is required to avoid it"
+        { "id": "open-source-uses-it", "text": "Uses it" },
+        { "id": "open-source-understands-and-believes-in-its-benefits", "text": "Understands and believes in its benefits" },
+        { "id": "open-source-contributes-to-it", "text": "Contributes to it" },
+        { "id": "open-source-is-required-to-avoid-it", "text": "Is required to avoid it" }
       ]
     },
     {
@@ -149,15 +181,15 @@
       "lineTemplate": "{{values}}",
       "multiple": true,
       "options": [
-        { "text": "Is not familiar with our developer tools" },
-        { "text": "Has a very {{company}}-skeptical point of view", "requires": ["company"] },
-        { "text": "Does not trust the author or this content" },
-        { "text": "Mistrusts and dislikes {{company}}", "requires": ["company"] },
-        { "text": "Mistrusts and dislikes {{product}}", "requires": ["product"] },
-        { "text": "Has limited time to read, so it highly appreciates things written to the point" },
-        { "text": "Is curious to understand how things work" },
-        { "text": "Is evaluating alternatives right now" },
-        { "text": "Is a non-native English speaker" }
+        { "id": "attitude-is-not-familiar-with-our-developer-tools", "text": "Is not familiar with our developer tools" },
+        { "id": "attitude-has-a-very-company-skeptical-point-of-view", "text": "Has a very {{company}}-skeptical point of view", "requires": ["company"] },
+        { "id": "attitude-does-not-trust-the-author-or-this-content", "text": "Does not trust the author or this content" },
+        { "id": "attitude-mistrusts-and-dislikes-company", "text": "Mistrusts and dislikes {{company}}", "requires": ["company"] },
+        { "id": "attitude-mistrusts-and-dislikes-product", "text": "Mistrusts and dislikes {{product}}", "requires": ["product"] },
+        { "id": "attitude-has-limited-time-to-read-so-it-highly-appreciates-things-written-to-the-point", "text": "Has limited time to read, so it highly appreciates things written to the point" },
+        { "id": "attitude-is-curious-to-understand-how-things-work", "text": "Is curious to understand how things work" },
+        { "id": "attitude-is-evaluating-alternatives-right-now", "text": "Is evaluating alternatives right now" },
+        { "id": "attitude-is-a-non-native-english-speaker", "text": "Is a non-native English speaker" }
       ]
     }
   ]

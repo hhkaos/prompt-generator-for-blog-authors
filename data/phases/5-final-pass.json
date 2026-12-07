@@ -213,6 +213,7 @@
       "key": "goal",
       "label": "Goal",
       "prefix": "And also that the ultimate goal of the article is:",
+      "prefixPlural": "And also the goals of the article, in order of importance:",
       "fromConfig": "goals",
       "multiple": false
     }

@@ -39,7 +39,7 @@
           "id": "r-familiar",
           "text": "Familiar with {{domain}}",
           "default": true,
-          "softRequires": [
+          "requires": [
             "domain"
           ]
         },
@@ -264,6 +264,7 @@
       "key": "goal",
       "label": "Goal",
       "prefix": "And remember that the ultimate goal of the article is:",
+      "prefixPlural": "And remember the goals of the article, in order of importance:",
       "fromConfig": "goals",
       "multiple": false
     }

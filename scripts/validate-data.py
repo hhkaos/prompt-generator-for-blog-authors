@@ -96,6 +96,32 @@ for f in sorted(glob.glob(os.path.join(ROOT, "data/phases/*.json"))):
         if {k: sorted(v) for k, v in shipped[0]["sections"].items()} != defaults:
             err(f"{rel}: shipped-default preset does not match the `default: true` options")
 
+# ------------------------------------------------------------------ manifest
+# The app loads phases from this list because a browser cannot list a directory.
+listed = load("data/manifest.json")["phases"]
+on_disk = sorted(os.path.relpath(f, os.path.join(ROOT, "data"))
+                 for f in glob.glob(os.path.join(ROOT, "data/phases/*.json")))
+if sorted(listed) != on_disk:
+    err(f"manifest: phases {sorted(listed)} do not match files on disk {on_disk}")
+if len(listed) != len(set(listed)):
+    err("manifest: a phase file is listed twice")
+
+# ---------------------------------------------------------------- option lists
+# Selections persist option ids, so every list needs unique, explicit ids.
+audience = load("data/audience.json")
+option_lists = {"audience.roles": audience["roles"]["options"]}
+for facet in audience["facets"]:
+    option_lists[f"audience.facets.{facet['id']}"] = facet.get("options", [])
+for name in ("goals", "tones", "styles"):
+    option_lists[name] = load(f"data/{name}.json")["options"]
+for name, options in option_lists.items():
+    ids = [o.get("id") if isinstance(o, dict) else None for o in options]
+    if None in ids:
+        err(f"{name}: every option needs an explicit id")
+    dupes = {i for i in ids if i and ids.count(i) > 1}
+    if dupes:
+        err(f"{name}: duplicate option ids {sorted(dupes)}")
+
 # ----------------------------------------------------------------- blog types
 for t in blog_types:
     if not t.get("structure"):
