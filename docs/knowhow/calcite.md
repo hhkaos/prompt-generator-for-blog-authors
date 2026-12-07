@@ -16,7 +16,10 @@ paths: ["src/**", "*.css", "index.html", "package.json"]
 
 - **React 19 does not map custom events** (`calciteListChange`, `calciteCheckboxChange`) to `onX` props. It sets properties and attributes fine, but events need `addEventListener`. Use the `useCalciteEvent` hook; do not scatter `useEffect` blocks.
 - **Light/dark is the CSS `color-scheme` property in Calcite 5**, not a `calcite-mode-dark` class. Older material and model recall both say class. Overrides use the `light-dark()` CSS function.
-- **Icon assets are CDN-hosted by default.** This app vendors them to `public/assets/` with `setAssetPath(BASE_URL + 'assets/')`. The directory must be named `assets`. Re-copy on every Calcite upgrade — and check them on the deployed Pages URL, not just locally, since `base` is `/prompt-generator-for-blog-authors/`.
+- **Icon assets are CDN-hosted by default.** This app vendors them to `public/assets/` with **`setAssetPath(import.meta.env.BASE_URL)`** — the parent of the directory, *not* `BASE_URL + 'assets/'` as the Get started page shows. The runtime resolves suffixes that already begin with `assets/`, so the documented form requests `assets/assets/…` and every icon and message bundle 404s. Verified on 5.2.2. The directory must still be named `assets`. Re-copy on every Calcite upgrade — and check on the deployed URL, not just locally, since `base` is `/prompt-generator-for-blog-authors/`.
+- **`setAssetPath` needs its own module** (`src/app/calcite-assets.ts`), imported before `calcite.ts`'s component imports. ES imports are hoisted, so the call placed above them in the same file still runs after them, and the components resolve their assets against the CDN default.
+- **`color-scheme: normal` means light, not "auto".** Calcite's own stylesheet sets `:root { color-scheme: light }`; following the operating system takes an explicit `:root { color-scheme: light dark }`. Tokens are `light-dark()` pairs resolved from the computed value.
+- **The React typings enforce accessibility props.** With `/// <reference types="@esri/calcite-components/types/react" />` in `src/dependencies.ts`, missing `label` on `calcite-chip` is a compile error rather than a silent a11y gap. Without the reference there are no JSX types at all.
 
 ## Rejected
 
