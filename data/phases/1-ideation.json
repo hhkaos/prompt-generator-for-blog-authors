@@ -128,6 +128,18 @@
       ]
     },
     {
+      "key": "structure",
+      "label": "Blog structure",
+      "prefix": "Follow this structure:",
+      "fromConfig": "blogTypeStructure",
+      "requires": [
+        "blog_type"
+      ],
+      "optional": true,
+      "defaultOn": true,
+      "help": "Injects the full section-by-section structure of the selected blog type, not just its name."
+    },
+    {
       "key": "context",
       "label": "Context",
       "prefix": "Keep in mind the following context:",

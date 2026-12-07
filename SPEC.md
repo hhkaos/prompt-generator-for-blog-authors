@@ -411,6 +411,24 @@ interface Option {
   origin: 'default' | 'custom';
 }
 
+/**
+ * A blog type carries a full section-by-section structure, not just a label.
+ * The structure is what makes the Ideation prompt specific: the model is told
+ * the shape of the article, not just its name. See §6.5.
+ */
+interface BlogType {
+  id: Id;
+  text: string;
+  shortDescription: string;
+  description: string;
+  useWhen: string;
+  warning?: string;
+  exampleTopics: string[];                   // may contain {{placeholders}}
+  structure: { part: string; guidance: string[] }[];
+  sources?: { name: string; url: string }[]; // shown in the Library, never in the prompt
+  origin: 'default' | 'custom';
+}
+
 interface Phase {
   id: Id;
   order: number;
@@ -480,7 +498,7 @@ interface PhaseState {
 
 ### 6.1 The `/data` files
 
-Already authored, generalized from the spreadsheet with Esri-specific wording replaced by placeholders. Counts: 13 audience roles, 14 audience facets, 17 goals, 50 tones (each with description and example), 11 styles, 11 blog types, 5 phases, 15 presets (3 per phase). Options that were checked in the spreadsheet carry `"default": true`, so a fresh blog reproduces the spreadsheet's starting point.
+Already authored, generalized from the spreadsheet with Esri-specific wording replaced by placeholders. Counts: 13 audience roles, 14 audience facets, 17 goals, 50 tones (each with description and example), 11 styles, 11 blog types with 50 structure parts, 5 phases, 15 presets (3 per phase). Options that were checked in the spreadsheet carry `"default": true`, so a fresh blog reproduces the spreadsheet's starting point.
 
 Two tone duplicates in the source (`Warm`, `Humorous`) were merged into one entry each with the descriptions combined. Typos were corrected (`Perfomance` → `Performance`, `Easiness of integration` → `Ease of integration`, `mayor concerns` → `major concerns`, `It's` → `Its` where possessive).
 
@@ -554,7 +572,30 @@ The shipped layer is read-only and always recoverable, which is what makes exper
 
 **Why all three, and not one.** Collapsing them would force the author to either re-tune every new article, or promote a one-off choice into a permanent rule, or lose the ability to say "this one is like that one". Each is one click, and each is reversible.
 
-### 6.4 Optional domain packs (nice-to-have, post-v1)
+### 6.4 Blog type structures
+
+Each of the 11 blog types carries a `structure`: an ordered list of parts (Title, Introduction, Body, Conclusion, and type-specific ones such as *Meet the subject*, *Myths*, *Follow-up questions*), each with concrete guidance. 50 parts across the 11 types.
+
+This changes what the Ideation phase can ask for. Naming a type — *"an outline following the structure of a 'Case study' blog type"* — relies on the model's own idea of what that means. Injecting the structure removes the guesswork:
+
+```
+Follow this structure:
+- Introduction
+  - Start with exactly what you are going to show
+  - Make it relatable — why this situation is a common one
+  - Preview the solution or system
+- Meet the subject
+  - Quick introduction of who they are
+  - The problem story: what was not working
+  - The turning point that made them act
+…
+```
+
+Phase 1 therefore has a `structure` section (`fromConfig: 'blogTypeStructure'`), on by default whenever a blog type is selected and hidden when none is. It is a toggle, not a fixture: an author who wants the model to propose its own shape turns it off.
+
+The structures are adapted from publicly documented blog post templates — Backlinko, Semrush, Ahrefs, and the Storytelling Canvas by Design a Better Business — credited per type in `sources`, which the Library shows and the prompt never includes. **Only the section sequences are reused; all wording is original and no source image is redistributed.** See §14.4.
+
+### 6.5 Optional domain packs (nice-to-have, post-v1)
 
 The audience facets `familiarity`, `adjacent-categories`, `our-products`, `our-sdks` start empty with a free-text field. A **domain pack** is just an export file containing pre-filled lists for those facets, so a team can share "our ecosystem" in one import. Ship one example pack (`examples/geospatial-pack.json`) carrying the original spreadsheet's GIS values, as documentation of the mechanism.
 
@@ -573,6 +614,18 @@ prompt(blog, phase):
       if lines is empty: continue                 # a section with nothing checked is omitted entirely
       blocks += [section.prefix + "\n" + lines.map(l => "- " + l).join("\n")]
   return blocks.join("\n\n")
+```
+
+A line may carry children, rendered as a two-space-indented sub-bullet. This exists for one case: injecting a blog type's structure (`fromConfig: 'blogTypeStructure'`), where a flat list would lose which guidance belongs to which part.
+
+```
+Follow this structure:
+- Title
+  - Name a specific benefit
+  - Include the number of items
+- Introduction
+  - Introduce the problem the reader has
+  - State the benefit they get from reading
 ```
 
 Rules:
@@ -878,3 +931,13 @@ Each area file carries `paths:` frontmatter so agents that support path-scoped l
 Two rules from the protocol matter enough to repeat here: **a guardrail beats prose** — preset ids referencing a non-existent option should fail in the zod schema, not be warned about in markdown — and **propose, don't write**: new entries are batched proposals at natural pauses, not silent edits.
 
 Structure adapted from the `init-knowhow` skill proposal: <https://github.com/hhkaos/ai-codings-agents-resources/issues/3>. When that skill ships, re-run it to audit this directory rather than maintaining the structure by hand.
+
+### 14.4 Third-party reference material
+
+The blog type structures in §6.4 were derived from published blog post template infographics. Those images are **not** in this repository and must not be added to it: they are copyrighted work by Backlinko, Semrush, Ahrefs, and others, and this repository is public under Apache-2.0. `assets/` is in `.gitignore` for that reason.
+
+What was taken is the *sequence of sections* each template describes — an idea, not protected expression — rewritten in original wording, generalized away from the marketing and SEO examples the originals use, and credited per blog type in `sources`.
+
+One nuance worth recording: the Storytelling Canvas is licensed CC BY-SA 4.0, which is copyleft. A derivative of the canvas itself would have to be shared alike, which would conflict with this repository's license. The `type-storytelling` structure therefore takes only the narrative idea it shares with every storytelling framework — that a story moves an audience from a *before* state to an *after* state — expressed in this project's own terms, with attribution. If that is ever judged too close, the fix is to drop the `Before`/`After` parts, not to relicense the project.
+
+If you add reference material of your own, keep it in `assets/` (ignored) and record only the structure and the attribution in `data/`.

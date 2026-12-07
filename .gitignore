@@ -22,3 +22,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# third-party reference material: copyrighted infographics, see SPEC §14.4
+assets/

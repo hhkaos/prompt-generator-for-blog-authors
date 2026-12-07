@@ -23,6 +23,12 @@ paths: ["data/**"]
 - The source spreadsheet had duplicate tones (`Warm`, `Humorous`) and typos (`Perfomance`, `Easiness of integration`, `mayor concerns`). Fixed on import. If re-deriving anything from the sheet, re-check.
 - Audience facets that start with an empty `options` array (`familiarity`, `adjacent-categories`, `our-products`, `our-sdks`) are intentional: they are free-text until a domain pack fills them. Do not invent defaults for them.
 
+## Third-party material
+
+- **Never commit anything from `assets/`.** It holds copyrighted blog-template infographics (Backlinko, Semrush, Ahrefs, Venngage). The repo is public under Apache-2.0; redistributing them is not ours to do. `assets/` is gitignored.
+- What is reusable from them is the **sequence of sections**, rewritten in our own words and credited in each blog type's `sources`. See `SPEC.md` §14.4 for the CC BY-SA caveat on the Storytelling Canvas.
+- `sources` is shown in the Library and **never** rendered into a prompt.
+
 ## Rejected
 
 - **Keeping Esri/ArcGIS wording in the defaults** — replaced by placeholders so the app is vendor-neutral out of the box and as specific as the spreadsheet once Publication context is filled.

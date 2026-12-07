@@ -31,7 +31,7 @@ All options live in reviewable JSON under [`data/`](data/) — no option text is
 | [`data/goals.json`](data/goals.json) | 17 article goals |
 | [`data/tones.json`](data/tones.json) | 50 tones, each with a description and an example |
 | [`data/styles.json`](data/styles.json) | 11 writing styles with descriptions |
-| [`data/blog-types.json`](data/blog-types.json) | 11 blog types with descriptions, "use when", example topics, and a suggested outline |
+| [`data/blog-types.json`](data/blog-types.json) | 11 blog types with descriptions, "use when", example topics, and a full section-by-section structure (50 parts) |
 | [`data/phases/`](data/phases/) | The five phases, every selectable prompt line, and 3 presets per phase |
 | [`data/org-profile.json`](data/org-profile.json) | The `{{placeholder}}` definitions |
 
@@ -42,6 +42,8 @@ Options that refer to a company, product, or technical domain use `{{placeholder
 ## Planned stack
 
 React 19 + TypeScript + Vite, with [Calcite Design System](https://developers.arcgis.com/calcite-design-system/) for the UI, deployed as a static site to GitHub Pages. State lives in `localStorage`; sharing happens through explicit JSON export/import. No backend, no accounts, no telemetry, and the app never calls an LLM — it only generates prompts for you to paste.
+
+Picking a blog type in the Ideation phase injects its whole structure into the prompt — Title, Introduction, the type-specific parts, Conclusion, each with its own guidance — instead of just naming the format and hoping the model knows it.
 
 Each phase opens showing a finished prompt, with a preset dropdown (*Standard review*, *Outsider skeptic*, *Claim audit*, *Skimmer test*, …) as the primary control. Per-line control exists behind **Customize**, but it is not the default interaction.
 

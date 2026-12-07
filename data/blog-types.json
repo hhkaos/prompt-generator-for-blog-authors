@@ -16,11 +16,46 @@
         "How our developers are using AI in {{domain}}",
         "Best practices for {{topic}}: advice from the engineers who built it"
       ],
-      "outline": [
-        "Why this question matters right now",
-        "One section per expert: who they are, their take, a quote",
-        "Patterns across the answers",
-        "What this means for the reader next week"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Say how many experts are featured",
+            "Say what their expertise is",
+            "Name the main topic being discussed"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Explain what the post is about and why you are writing it",
+            "Introduce the panel, with the background that makes each one credible",
+            "State what the reader will take away",
+            "Add an index if the roundup is long"
+          ]
+        },
+        {
+          "part": "Body",
+          "guidance": [
+            "Give each question its own H2",
+            "Attribute every answer clearly, with the expert's name",
+            "Use block quotes and pull quotes so the piece is visually scannable",
+            "Make the strongest quotes easy to share"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Recap the most important takeaways, or let the experts make the final comments",
+            "Point out where the panel disagreed, if it did"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Semrush — 5 time-tested blog post templates",
+          "url": "https://www.semrush.com/blog/blog-post-templates/"
+        }
       ]
     },
     {
@@ -34,12 +69,43 @@
         "Understanding X vs. Y: when each one wins",
         "What is {{topic}} and how does it work with {{product}}?"
       ],
-      "outline": [
-        "The one-sentence definition",
-        "Why the naive mental model breaks",
-        "How it actually works, layer by layer",
-        "Trade-offs and limits",
-        "When you should and should not use it"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Start with \"What is\" or \"What are\"",
+            "Add the context that narrows it"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Open with the definition itself, in one or two sentences",
+            "Keep it short — the reader came for the answer",
+            "Add a table of contents with jump links"
+          ]
+        },
+        {
+          "part": "Follow-up questions",
+          "guidance": [
+            "Research what people actually want to know next",
+            "Give each question its own H2 subheading",
+            "Answer each one directly before elaborating"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Summarize the key points",
+            "Link to the resources that go deeper"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ahrefs — blog post templates",
+          "url": "https://ahrefs.com/blog/blog-post-templates/"
+        }
       ]
     },
     {
@@ -54,12 +120,51 @@
         "Step-by-step guide to building a custom app with {{product}}",
         "How to automate {{topic}} in under 20 minutes"
       ],
-      "outline": [
-        "What you will have built by the end (show the result first)",
-        "Prerequisites and assumptions",
-        "Numbered steps, each with the code and the why",
-        "Common errors and how to recognize them",
-        "Where to go next"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Start with \"How to…\"",
+            "Name the problem the article solves",
+            "Use simple phrasing and active verbs"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Explain the problem you are solving and summarize the solution",
+            "Include supporting evidence that the approach works, if you have it",
+            "Keep it concise"
+          ]
+        },
+        {
+          "part": "Body",
+          "guidance": [
+            "Give each step its own header",
+            "Number the steps when order matters",
+            "Use action words in each step heading",
+            "Support each step with: what it accomplishes, the detailed instructions, the tools or data needed, and the pitfalls",
+            "Link out for anything the reader may need to read more about"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Suggest the next steps the reader could take",
+            "Link to additional content",
+            "Close with a clear call to action"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Semrush — 5 time-tested blog post templates",
+          "url": "https://www.semrush.com/blog/blog-post-templates/"
+        },
+        {
+          "name": "Ahrefs — blog post templates",
+          "url": "https://ahrefs.com/blog/blog-post-templates/"
+        }
       ]
     },
     {
@@ -73,11 +178,44 @@
         "5 common misconceptions about {{topic}}",
         "Why {{topic}} is more than just X"
       ],
-      "outline": [
-        "The myth, stated fairly and in its strongest form",
-        "Where the myth came from (it was probably true once)",
-        "The evidence against it",
-        "What is actually true, with the remaining caveats"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Highlight a single myth, or state how many you will cover",
+            "Name who needs to know this"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Open with the attention grabber: the belief, stated as the reader holds it",
+            "Promise to show them what is actually true"
+          ]
+        },
+        {
+          "part": "Myths",
+          "guidance": [
+            "Give background on the myth — where it came from, and why it was believable",
+            "Bring the data or case study that contradicts it",
+            "Explain precisely why it is a myth",
+            "Say what to do instead"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Recap the most surprising myths",
+            "Reiterate that you showed the truth with evidence",
+            "Close with a call to action"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Backlinko — 7 proven blog post templates",
+          "url": "https://backlinko.com/hub/content/blog-post-templates"
+        }
       ]
     },
     {
@@ -91,12 +229,52 @@
         "Understanding {{domain}}: a guide for new users",
         "Introduction to {{topic}} for developers"
       ],
-      "outline": [
-        "The problem this technology exists to solve",
-        "The five words you need to know",
-        "Your first working example",
-        "The mistakes everyone makes at the start",
-        "A learning path for the next month"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Name the topic you are covering",
+            "Use the words \"beginner's guide\" so the level is unmistakable"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Open with a promise statement",
+            "Acknowledge how complex the topic can seem",
+            "Preview what is to come"
+          ]
+        },
+        {
+          "part": "Topic overview",
+          "guidance": [
+            "Give a simple definition",
+            "Add one or two concrete examples",
+            "Transition into the practical part"
+          ]
+        },
+        {
+          "part": "Steps",
+          "guidance": [
+            "Brief overview of each step before the detail",
+            "The detail of each step",
+            "An explicit transition to the next step"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Remind the reader how much ground the guide covered",
+            "Reiterate why the topic matters",
+            "Close with a call to action"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Backlinko — 7 proven blog post templates",
+          "url": "https://backlinko.com/hub/content/blog-post-templates"
+        }
       ]
     },
     {
@@ -109,12 +287,42 @@
         "Everything you need to know about {{topic}}",
         "The complete guide to building apps with {{product}}"
       ],
-      "outline": [
-        "Scope: what this guide covers and what it does not",
-        "A map of the subtopics, each with a link out",
-        "The decision framework a reader can reuse",
-        "Reference tables, checklists",
-        "Changelog so readers trust it is maintained"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Use phrasing that signals breadth: \"complete guide\", \"everything you need to know\"",
+            "Cover the broad term that spans every subtopic"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Give a basic overview of the whole topic",
+            "Create an index so readers can jump to the subtopic they came for"
+          ]
+        },
+        {
+          "part": "Body",
+          "guidance": [
+            "Give each subtopic its own H2",
+            "Provide a basic overview of each subtopic",
+            "Link internally from each section to the deeper content on that subtopic"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Point to the most relevant next resource",
+            "Link to anything downloadable or reusable"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Semrush — 5 time-tested blog post templates",
+          "url": "https://www.semrush.com/blog/blog-post-templates/"
+        }
       ]
     },
     {
@@ -128,11 +336,51 @@
         "3 ways developers can use {{product}} for free",
         "7 essential patterns for usable and accessible interfaces"
       ],
-      "outline": [
-        "Why this list exists and how you picked the items",
-        "One block per item: what, why it matters, how to try it",
-        "The one item most people miss",
-        "A short recap table"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Name a specific benefit",
+            "Include the number of items",
+            "Add a timeframe if the benefit has one"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Introduce the problem the reader has",
+            "State the benefit they get from reading"
+          ]
+        },
+        {
+          "part": "Subheadings",
+          "guidance": [
+            "One subheading per item: what the tip is",
+            "State the clear benefit of that item"
+          ]
+        },
+        {
+          "part": "Action items",
+          "guidance": [
+            "Outline the steps to complete each item, so the list is usable and not just readable"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Push the reader to act — and ask which item they will try first"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Backlinko — 7 proven blog post templates",
+          "url": "https://backlinko.com/hub/content/blog-post-templates"
+        },
+        {
+          "name": "Semrush — 5 time-tested blog post templates",
+          "url": "https://www.semrush.com/blog/blog-post-templates/"
+        }
       ]
     },
     {
@@ -146,12 +394,47 @@
         "Comparing {{product}} and the alternatives for {{topic}}",
         "Which approach should you use for {{topic}}?"
       ],
-      "outline": [
-        "The decision the reader is actually facing",
-        "The comparison criteria, stated before any verdict",
-        "Side-by-side comparison table",
-        "Where each option genuinely wins (including the one you did not build)",
-        "A recommendation per reader profile"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Name the products or approaches being compared",
+            "Say what they do, for readers who know only one of them"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Overview of what the comparison covers",
+            "List the criteria you evaluated, before any verdict",
+            "Give the reader a reason to read to the end"
+          ]
+        },
+        {
+          "part": "Overview of each option",
+          "guidance": [
+            "A short overview of each option on its own terms",
+            "Say who you are and why your evaluation is credible",
+            "A feature-by-feature comparison table"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Give your recommendation",
+            "Say explicitly who should pick the other option, and when"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Backlinko — 7 proven blog post templates",
+          "url": "https://backlinko.com/hub/content/blog-post-templates"
+        },
+        {
+          "name": "Semrush — 5 time-tested blog post templates",
+          "url": "https://www.semrush.com/blog/blog-post-templates/"
+        }
       ]
     },
     {
@@ -165,12 +448,59 @@
         "How a small team shipped {{topic}} in six weeks",
         "Building a production dashboard: what we learned"
       ],
-      "outline": [
-        "The situation and the constraint",
-        "What they tried first and why it failed",
-        "The approach they landed on, with architecture",
-        "Measured results",
-        "What they would do differently"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Name the specific result achieved",
+            "Include the number and the timeframe"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Start with exactly what you are going to show",
+            "Make it relatable — why this situation is a common one",
+            "Preview the solution or system"
+          ]
+        },
+        {
+          "part": "Meet the subject",
+          "guidance": [
+            "Quick introduction of who they are",
+            "The problem story: what was not working",
+            "The turning point that made them act",
+            "Transition into the case study proper"
+          ]
+        },
+        {
+          "part": "Results",
+          "guidance": [
+            "Outline the measured results up front",
+            "Transition into how they got there"
+          ]
+        },
+        {
+          "part": "Steps",
+          "guidance": [
+            "Substantial steps, with enough detail to be reproduced",
+            "Note the subject's success at each stage"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Quick summary",
+            "A line that makes the result feel attainable",
+            "Call to action"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Backlinko — 7 proven blog post templates",
+          "url": "https://backlinko.com/hub/content/blog-post-templates"
+        }
       ]
     },
     {
@@ -184,11 +514,44 @@
         "What to do after deploying your first app",
         "Steps to take after completing your first {{topic}} project"
       ],
-      "outline": [
-        "You just shipped X, congratulations, here is what breaks next",
-        "The checklist, ordered by risk",
-        "Monitoring and signals to watch",
-        "When to revisit the design"
+      "structure": [
+        {
+          "part": "Title",
+          "guidance": [
+            "Name the thing the reader just did",
+            "Include the number of tasks they need to do next"
+          ]
+        },
+        {
+          "part": "Introduction",
+          "guidance": [
+            "Picture the moment they just finished",
+            "Raise the question: now what?",
+            "Mention the possibilities they are weighing",
+            "Promise to show exactly how"
+          ]
+        },
+        {
+          "part": "Steps",
+          "guidance": [
+            "Brief overview of what the steps achieve",
+            "The specific, ordered steps"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Remind them why what happens after matters as much as the thing itself",
+            "Highlight the few highest-value tips",
+            "Call to action"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Backlinko — 7 proven blog post templates",
+          "url": "https://backlinko.com/hub/content/blog-post-templates"
+        }
       ]
     },
     {
@@ -202,13 +565,61 @@
         "How we rewrote {{topic}} without taking the service down",
         "Why we deleted 40% of our codebase"
       ],
-      "outline": [
-        "Open in the middle of the trouble",
-        "The stakes: what would happen if it stayed broken",
-        "The investigation, including the wrong turns",
-        "The resolution",
-        "The transferable lesson"
+      "structure": [
+        {
+          "part": "Before",
+          "guidance": [
+            "What does the audience think, feel, know and want before reading?"
+          ]
+        },
+        {
+          "part": "Title",
+          "guidance": [
+            "Name who or what the story is about",
+            "Say what the reader will learn from it"
+          ]
+        },
+        {
+          "part": "Set the scene",
+          "guidance": [
+            "Overview of the situation and the stakes",
+            "Introduce what needs to be understood before the story can land",
+            "Signal that you will reveal how it turned out"
+          ]
+        },
+        {
+          "part": "Make your point",
+          "guidance": [
+            "The unique approach that was taken",
+            "Why it worked",
+            "The reader's a-ha moment: how to apply it to their own situation"
+          ]
+        },
+        {
+          "part": "Conclusion",
+          "guidance": [
+            "Reiterate that this is backed by real experience, not theory",
+            "State the call to action"
+          ]
+        },
+        {
+          "part": "After",
+          "guidance": [
+            "What should the audience think, feel, know and want once they have read it?"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Backlinko — 7 proven blog post templates",
+          "url": "https://backlinko.com/hub/content/blog-post-templates"
+        },
+        {
+          "name": "Design a Better Business — Storytelling Canvas (CC BY-SA 4.0)",
+          "url": "https://designabetterbusiness.com"
+        }
       ]
     }
-  ]
+  ],
+  "attribution": "Structures adapted from the publicly documented blog post templates credited per type. Only the section sequences are reused; all wording here is original, and no source images are redistributed."
 }
