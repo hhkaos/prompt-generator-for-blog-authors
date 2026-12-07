@@ -125,6 +125,8 @@ import "@esri/calcite-components/components/calcite-list";
 @import "@esri/calcite-components/main.css";
 ```
 
+**TypeScript.** Add a `src/dependencies.ts` carrying `/// <reference types="@esri/calcite-components/types/react" />`. Without it there are no JSX types for `calcite-*` elements; with it the compiler also enforces required accessibility props, such as `label` on `calcite-chip`.
+
 **Do not use `@esri/calcite-components-react`.** It is deprecated as of Calcite 5.0.0: React 19's custom elements support makes the wrapper unnecessary, and the package would pin us to a compatibility layer that is on its way out.
 
 **Assets.** Components such as `calcite-icon` and `calcite-date-picker` load static assets from the ArcGIS CDN by default, with no path configuration. For this app, **vendor them locally instead**:
@@ -135,8 +137,12 @@ cp -r node_modules/@esri/calcite-components/dist/cdn/assets/* ./public/assets/
 
 ```ts
 import { setAssetPath } from "@esri/calcite-components/dist/components";
-setAssetPath(`${import.meta.env.BASE_URL}assets/`);
+setAssetPath(import.meta.env.BASE_URL);
 ```
+
+The path is `BASE_URL`, **not** `${BASE_URL}assets/` as the Get started page shows. Verified against 5.2.2: the runtime resolves suffixes that already begin with `assets/` against whatever is passed (`@arcgis/lumina`'s `getAssetPath`), so including the directory produces requests to `assets/assets/…` and every icon and message bundle 404s. The directory must still be named `assets`.
+
+Call `setAssetPath` from its own module, imported before any component module. ES imports are hoisted, so a `setAssetPath(…)` statement sitting above the component imports in the same file still runs after them.
 
 Three reasons: the app must keep working offline and on a locked-down network, a GitHub Pages deployment under `/<repo-name>/` needs `BASE_URL` respected anyway, and an author's browser should not make third-party requests while they edit private drafts. Note that the asset directory **must be named `assets`** to match what the components expect, and that the docs state the asset layout may change in any release without that counting as a breaking change — so pin the Calcite version exactly and re-copy assets on every upgrade.
 
@@ -160,7 +166,7 @@ export function useCalciteEvent<T extends HTMLElement, E extends Event = CustomE
 
 **Styling.** No Tailwind, no CSS framework. Use Calcite **design tokens** (`--calcite-color-text-1`, `--calcite-color-brand`, `--calcite-spacing-sm`, …) for every color, space, and type decision, and plain CSS modules strictly for layout (grid, flex, max-width). Rationale: tokens are what make the app automatically correct in both modes and consistent with Calcite's own components; hand-picked hex values would drift the moment Calcite updates.
 
-**Light/dark mode.** Calcite 5 drives modes through the standard CSS `color-scheme` property — light is the default and needs no configuration. The theme toggle in §4 therefore sets `color-scheme` on the root element (`normal`/`light`/`dark`), it does not toggle a class. Any custom token overrides use the `light-dark()` CSS function so a single declaration covers both modes:
+**Light/dark mode.** Calcite 5 drives modes through the standard CSS `color-scheme` property, resolving its `light-dark()` token pairs from the computed value. Calcite's own stylesheet sets `:root { color-scheme: light }`, so following the operating system takes an explicit `:root { color-scheme: light dark }` — `normal` resolves to light, it does not mean "auto". The theme toggle in §4 therefore sets `color-scheme` on the root element (`light dark`/`light`/`dark`), it does not toggle a class. Any custom token overrides use the `light-dark()` CSS function so a single declaration covers both modes:
 
 ```css
 :root { --calcite-color-brand: light-dark(#00c291, #00dea6); }
@@ -175,7 +181,7 @@ The §4 wireframes translate to Calcite as follows. Verify each component's curr
 | UI element (§4) | Calcite component |
 |---|---|
 | App frame | `calcite-shell`, with `calcite-navigation` + `calcite-navigation-logo` in the `header` slot |
-| Configuration pane | `calcite-shell-panel slot="panel-start" resizable`, containing a `calcite-panel`. Bounds set with `--calcite-shell-panel-min-width` / `--calcite-shell-panel-max-width` |
+| Configuration pane | `calcite-shell-panel slot="panel-start" resizable`, containing a `calcite-panel`. Bounds set with `--calcite-shell-panel-width` / `--calcite-shell-panel-max-width` (5.2 has no `min-width` variable) |
 | Prompt preview | the Shell's **default content area** — see §3.3 |
 | Phase tabs | `calcite-tabs` + `calcite-tab-nav` + `calcite-tab-title` + `calcite-tab` |
 | Collapsible option sections (`Role 3/8`) | `calcite-block` with a status/`calcite-chip` for the count badge |

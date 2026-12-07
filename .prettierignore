@@ -1,0 +1,6 @@
+public/
+dist/
+data/
+
+# Authored prose: Prettier's reflow would churn the spec and know-how diffs
+*.md

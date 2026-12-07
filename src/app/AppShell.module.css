@@ -1,0 +1,73 @@
+/* Layout only. Every colour, space and type value comes from a Calcite design
+   token, which is what keeps both modes correct (SPEC.md §3.1). */
+
+.tabsBar {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--calcite-spacing-md);
+  background-color: var(--calcite-color-foreground-1);
+  border-block-end: var(--calcite-border-width-sm) solid var(--calcite-color-border-3);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-inline-size: 0;
+  background-color: var(--calcite-color-background);
+}
+
+.promptHeader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calcite-spacing-md);
+  align-items: baseline;
+  justify-content: space-between;
+  padding: var(--calcite-spacing-lg) var(--calcite-spacing-xl) 0;
+}
+
+.promptTitle {
+  margin: 0;
+  font-size: var(--calcite-font-size-1);
+  color: var(--calcite-color-text-1);
+}
+
+.promptPurpose {
+  margin: var(--calcite-spacing-xxs) 0 0;
+  color: var(--calcite-color-text-3);
+  font-size: var(--calcite-font-size--1);
+}
+
+.promptBody {
+  flex: 1 1 auto;
+  overflow: auto;
+  margin: var(--calcite-spacing-lg) var(--calcite-spacing-xl);
+  padding: var(--calcite-spacing-lg);
+  background-color: var(--calcite-color-foreground-1);
+  border: var(--calcite-border-width-sm) solid var(--calcite-color-border-3);
+  border-radius: var(--calcite-corner-radius);
+  color: var(--calcite-color-text-1);
+  font-size: var(--calcite-font-size--1);
+  line-height: var(--calcite-font-line-height-relative-relaxed);
+  white-space: pre-wrap;
+}
+
+.promptFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calcite-spacing-md);
+  align-items: center;
+  padding: 0 var(--calcite-spacing-xl) var(--calcite-spacing-lg);
+}
+
+.copied {
+  display: inline-flex;
+  gap: var(--calcite-spacing-xxs);
+  align-items: center;
+  color: var(--calcite-color-status-success);
+  font-size: var(--calcite-font-size--2);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

@@ -1,0 +1,38 @@
+{
+  "name": "prompt-generator-for-blog-authors",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "copy:assets": "mkdir -p public/assets && cp -r node_modules/@esri/calcite-components/dist/cdn/assets/. public/assets/",
+    "copy:data": "rm -rf public/data && cp -r data public/data",
+    "prepare": "npm run copy:assets && npm run copy:data",
+    "prebuild": "npm run copy:assets && npm run copy:data",
+    "dev": "npm run copy:data && vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:data": "python3 scripts/validate-data.py"
+  },
+  "dependencies": {
+    "@esri/calcite-components": "5.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^28.0.3",
+    "oxlint": "^1.94.0",
+    "prettier": "^3.6.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^4.0.18"
+  }
+}

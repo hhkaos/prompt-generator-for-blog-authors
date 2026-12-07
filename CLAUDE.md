@@ -2,7 +2,26 @@
 
 A static SPA that helps blog authors generate ready-to-paste AI prompts for ideating and reviewing their articles. React 19 + TypeScript + Vite + Calcite Design System, deployed to GitHub Pages. No backend, no accounts, no LLM calls — it generates prompts, it never runs them.
 
-**Status: specification complete, implementation not started.** Next step is M0 in `SPEC.md` §12.
+**Status: M0 (shell) complete.** Next step is M1 in `SPEC.md` §12 — data loading, blogs CRUD, the configuration editor, and the assembly engine. Progress for the milestone in flight is tracked in `docs/plans/`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Vite dev server at `/prompt-generator-for-blog-authors/` (the GitHub Pages base) |
+| `npm run build` | `tsc -b` + `vite build` into `dist/` |
+| `npm run lint` / `npm run format` | oxlint / Prettier |
+| `npm test` | Vitest |
+| `npm run validate:data` | The `data/**` relationship checks |
+
+`npm install` and `npm run build` copy the Calcite assets into `public/assets` and `data/` into `public/data`. Both are gitignored build inputs — edit `data/` at the repo root, never `public/data`.
+
+## File map
+
+- `src/app/calcite.ts` — the only place Calcite elements are registered. `calcite-assets.ts` next to it sets the asset path and must stay a separate module (ES imports are hoisted).
+- `src/app/AppShell.tsx` — the §3.3 layout: prompt in the Shell's content area, configuration in a collapsed `panel-start`.
+- `src/lib/useCalciteEvent.ts` — the only sanctioned way to listen to `calcite*` events; React 19 does not map them to `onX` props.
+- `src/app/phases.ts` — M0 placeholder labels, to be replaced by the `data/phases/*.json` load in M1.
 
 ## Read before planning
 

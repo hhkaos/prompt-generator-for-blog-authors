@@ -1,0 +1,21 @@
+@import '@esri/calcite-components/main.css';
+
+/* Calcite 5 drives modes through the standard color-scheme property, and its
+   tokens are light-dark() pairs resolved from the computed value. Calcite's own
+   stylesheet sets `:root { color-scheme: light }`, so following the OS takes an
+   explicit `light dark` here. A manual override lands in M4. SPEC.md §3.1. */
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  block-size: 100%;
+  margin: 0;
+}
+
+/* calcite-shell is absolutely positioned against its container. */
+#root {
+  position: relative;
+}
