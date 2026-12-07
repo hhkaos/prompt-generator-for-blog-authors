@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "audience",
+  "roles": {
+    "label": "Team role (This article targets...)",
+    "help": "Who the article is written for. Pick one or more; add your own if none fits.",
+    "multiple": true,
+    "options": [
+      { "id": "role-dev", "text": "Software developer specialists" },
+      { "id": "role-data", "text": "Data specialists (data engineers, machine learning specialists, ...)" },
+      { "id": "role-lowcode", "text": "Low-code / no-code developers" },
+      { "id": "role-planning", "text": "Planning & requirements analysis specialists (software architects, security engineers, business analysts, ...)" },
+      { "id": "role-it", "text": "IT & infrastructure specialists" },
+      { "id": "role-design", "text": "Design specialists (UX designers, UI designers, ...)" },
+      { "id": "role-dba", "text": "Database & cloud specialists (DBAs, cloud engineers, ...)" },
+      { "id": "role-qa", "text": "Testing & quality assurance specialists (QA engineers, software testers, automation engineers, ...)" },
+      { "id": "role-deploy", "text": "Deployment & maintenance specialists (DevOps, SRE, sysadmins)" },
+      { "id": "role-monitoring", "text": "Monitoring & continuous improvement specialists (CI/CD engineers, SRE, ...)" },
+      { "id": "role-security", "text": "Security engineers" },
+      { "id": "role-support", "text": "Customer & support specialists" },
+      { "id": "role-tech-decision", "text": "Technical decision makers (CTOs, VPs of engineering, ...)" }
+    ]
+  },
+  "facets": [
+    {
+      "id": "concerns",
+      "label": "Major concerns",
+      "lineTemplate": "Its major concerns are: {{values}}",
+      "multiple": true,
+      "options": [
+        "Ease of integration",
+        "Learning curve",
+        "Team productivity",
+        "Performance",
+        "Price",
+        "Security & compliance",
+        "Vendor lock-in",
+        "Maintainability",
+        "Documentation quality",
+        "Scalability"
+      ]
+    },
+    {
+      "id": "seniority",
+      "label": "Seniority",
+      "lineTemplate": "Its seniority is: {{values}}",
+      "multiple": true,
+      "options": [
+        "Entry level (0-2 years)",
+        "Mid level (2-5 years)",
+        "Senior (5-10 years)",
+        "Expert (+10 years)"
+      ]
+    },
+    {
+      "id": "familiarity",
+      "label": "Is familiar with",
+      "lineTemplate": "Is familiar with: {{values}}",
+      "multiple": true,
+      "freeTextFirst": true,
+      "options": []
+    },
+    {
+      "id": "platforms",
+      "label": "Development experience",
+      "lineTemplate": "It is experienced developing in: {{values}}",
+      "multiple": true,
+      "options": ["Web", "Frontend", "Backend", "Mobile", "Desktop", "Embedded", "Data pipelines"]
+    },
+    {
+      "id": "languages",
+      "label": "Programming languages",
+      "lineTemplate": "Knows how to write code in: {{values}}",
+      "multiple": true,
+      "options": ["JavaScript", "TypeScript", "Python", "Java", "C#", "Kotlin", "Swift", "Go", "Rust", "SQL"]
+    },
+    {
+      "id": "frameworks",
+      "label": "Frameworks",
+      "lineTemplate": "Experienced with the following frameworks: {{values}}",
+      "multiple": true,
+      "options": ["React", "Angular", "Svelte", "Vue.js", "Next.js", "Node.js", ".NET", "Spring"]
+    },
+    {
+      "id": "leadership",
+      "label": "Leadership / management role",
+      "lineTemplate": "Has a leadership / management role: {{values}}",
+      "multiple": true,
+      "options": ["Tech lead (lead engineer)", "Engineering manager", "Head of engineering", "Individual contributor"]
+    },
+    {
+      "id": "adjacent-categories",
+      "label": "Adjacent software categories",
+      "lineTemplate": "Is familiar with other software categories: {{values}}",
+      "multiple": true,
+      "freeTextFirst": true,
+      "options": []
+    },
+    {
+      "id": "our-products",
+      "label": "Familiarity with our products",
+      "lineTemplate": "Is familiar with the following {{company}} products: {{values}}",
+      "requires": ["company"],
+      "multiple": true,
+      "freeTextFirst": true,
+      "options": []
+    },
+    {
+      "id": "our-sdks",
+      "label": "Familiarity with our SDKs and APIs",
+      "lineTemplate": "Is familiar with the following {{product}} SDKs and APIs: {{values}}",
+      "requires": ["product"],
+      "multiple": true,
+      "freeTextFirst": true,
+      "options": []
+    },
+    {
+      "id": "competitors",
+      "label": "Familiarity with comparable products",
+      "lineTemplate": "Is also familiar with: {{values}}",
+      "multiple": true,
+      "freeTextFirst": true,
+      "optionsFromProfile": "competitors"
+    },
+    {
+      "id": "customer-relationship",
+      "label": "Relationship with us",
+      "lineTemplate": "Its relationship with {{company}} is: {{values}}",
+      "requires": ["company"],
+      "multiple": true,
+      "options": ["Customers", "Prospects", "Partners", "Former customers", "Not customers"]
+    },
+    {
+      "id": "open-source",
+      "label": "Relationship with open source",
+      "lineTemplate": "Its relationship with open source: {{values}}",
+      "multiple": true,
+      "options": [
+        "Uses it",
+        "Understands and believes in its benefits",
+        "Contributes to it",
+        "Is required to avoid it"
+      ]
+    },
+    {
+      "id": "attitude",
+      "label": "Attitude & mindset",
+      "help": "Useful to stress-test an article against a hostile or distracted reader.",
+      "lineTemplate": "{{values}}",
+      "multiple": true,
+      "options": [
+        { "text": "Is not familiar with our developer tools" },
+        { "text": "Has a very {{company}}-skeptical point of view", "requires": ["company"] },
+        { "text": "Does not trust the author or this content" },
+        { "text": "Mistrusts and dislikes {{company}}", "requires": ["company"] },
+        { "text": "Mistrusts and dislikes {{product}}", "requires": ["product"] },
+        { "text": "Has limited time to read, so it highly appreciates things written to the point" },
+        { "text": "Is curious to understand how things work" },
+        { "text": "Is evaluating alternatives right now" },
+        { "text": "Is a non-native English speaker" }
+      ]
+    }
+  ]
+}

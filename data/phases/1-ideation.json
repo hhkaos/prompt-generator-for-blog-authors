@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "phase-ideation",
+  "order": 1,
+  "title": "Ideation",
+  "purpose": "Help writers find and refine ideas, and get them started.",
+  "attachmentHint": "Paste this into your AI assistant. Attach any reference material you already have (notes, transcripts, links).",
+  "needsDraft": false,
+  "sections": [
+    {
+      "key": "role",
+      "label": "Role",
+      "prefix": "Act as a:",
+      "multiple": true,
+      "options": [
+        { "id": "r-content-strategist", "text": "Content manager or content strategist", "default": true },
+        { "id": "r-senior-engineer", "text": "Senior software engineer" },
+        { "id": "r-product-manager", "text": "Software product manager" },
+        { "id": "r-editorial", "text": "With expertise in editorial and content review skills" },
+        { "id": "r-programming", "text": "With programming knowledge", "default": true },
+        { "id": "r-familiar", "text": "Familiar with {{domain}}", "default": true, "softRequires": ["domain"] },
+        { "id": "r-sdlc", "text": "Who understands the software development lifecycle and workflows" },
+        { "id": "r-devrel", "text": "Developer advocate", "default": true }
+      ]
+    },
+    {
+      "key": "task",
+      "label": "Task",
+      "prefix": "Help me:",
+      "multiple": true,
+      "options": [
+        { "id": "t-find-ideas", "text": "Find ideas for topics based on discussions in {{community_sources}} and other forums", "default": true, "softRequires": ["community_sources"] },
+        { "id": "t-faq-pain", "text": "Identify frequently asked questions and pain points about {{topic}}", "default": true },
+        { "id": "t-trends", "text": "Help me identify technology trends" },
+        { "id": "t-use-cases", "text": "Identify popular use cases in a given industry" },
+        { "id": "t-intro", "text": "Give me feedback and alternatives for the intro section" },
+        { "id": "t-wrapup", "text": "Give me feedback and alternatives to wrap up the article" },
+        { "id": "t-angles", "text": "Propose three different angles on this topic and tell me which one is least covered elsewhere" },
+        { "id": "t-titles", "text": "Propose working titles for each idea" }
+      ]
+    },
+    {
+      "key": "create",
+      "label": "Output",
+      "prefix": "The output should be:",
+      "multiple": true,
+      "options": [
+        { "id": "c-outline", "text": "An outline of an article following the structure of a '{{blog_type}}' blog type", "default": true, "requires": ["blog_type"] },
+        { "id": "c-bullets", "text": "A bullet list with ideas" },
+        { "id": "c-questions", "text": "A list of the questions the article must answer" },
+        { "id": "c-table", "text": "A table with each idea, its audience fit, and the effort it would take" }
+      ]
+    },
+    {
+      "key": "context",
+      "label": "Context",
+      "prefix": "Keep in mind the following context:",
+      "multiple": true,
+      "options": [
+        { "id": "x-tone", "text": "The tone of the article should be: {{tones}}", "default": true, "requires": ["tones"] },
+        { "id": "x-style", "text": "The style of the article should be: {{styles}}", "default": true, "requires": ["styles"] },
+        { "id": "x-resonate", "text": "The content should resonate with the audience's needs, concerns, and context", "default": true },
+        { "id": "x-blog", "text": "The article will be published in the {{blog_name}}", "default": true, "requires": ["blog_name"] },
+        { "id": "x-length", "text": "The article should be readable in about {{reading_time}} minutes", "requires": ["reading_time"] },
+        { "id": "x-no-invent", "text": "Do not invent facts, product names, or capabilities. If you are unsure, say so" }
+      ]
+    },
+    {
+      "key": "audience",
+      "label": "Audience",
+      "prefix": "This article is targeted to:",
+      "fromConfig": "audience",
+      "multiple": false
+    },
+    {
+      "key": "goal",
+      "label": "Goal",
+      "prefix": "And remember that the ultimate goal of the article is:",
+      "fromConfig": "goals",
+      "multiple": false
+    }
+  ]
+}

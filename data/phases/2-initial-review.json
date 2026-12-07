@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "phase-initial-review",
+  "order": 2,
+  "title": "Initial review",
+  "purpose": "Ensure the content aligns with the intended audience, purpose, and technical scope.",
+  "attachmentHint": "Paste this into your AI assistant with the article attached.",
+  "needsDraft": true,
+  "preamble": "Attached you have a draft blog article.",
+  "sections": [
+    {
+      "key": "role",
+      "label": "Role",
+      "prefix": "Act as a:",
+      "multiple": true,
+      "options": [
+        { "id": "r-engineer", "text": "Software engineer", "default": true },
+        { "id": "r-editorial", "text": "With expertise in editorial and content review skills", "default": true },
+        { "id": "r-tech-reviewer", "text": "Technical content reviewer" },
+        { "id": "r-content-strategist", "text": "Content manager or content strategist" },
+        { "id": "r-programming", "text": "With programming knowledge" },
+        { "id": "r-sdlc", "text": "Who understands the software development lifecycle and workflows" },
+        { "id": "r-devrel", "text": "Developer advocate", "default": true },
+        { "id": "r-outsider", "text": "Not related to {{company}} in any way", "requires": ["company"] }
+      ]
+    },
+    {
+      "key": "task",
+      "label": "Task",
+      "prefix": "Help me to review the article and:",
+      "multiple": true,
+      "options": [
+        { "id": "t-feedback", "text": "Provide constructive feedback, but do not rewrite it", "default": true },
+        { "id": "t-complementary", "text": "Tell me which existing articles or documentation pages in {{doc_domains}} could complement and extend this article", "requires": ["doc_domains"] },
+        { "id": "t-gaps", "text": "Identify gaps in the content and suggest improvements", "default": true },
+        { "id": "t-flow", "text": "Assess the overall flow and organization of the article" },
+        { "id": "t-promotional", "text": "Look for anything that could be considered overly promotional, commercial, or salesy", "default": true },
+        { "id": "t-unique-value", "text": "Evaluate whether the content reflects what is genuinely distinctive about {{domain}} problems, and explain why or why not", "default": true, "softRequires": ["domain"] },
+        { "id": "t-examples", "text": "Find opportunities to include examples or real stories" },
+        { "id": "t-dev-concerns", "text": "Find areas where the article fails to address developer-specific concerns" },
+        { "id": "t-coherence", "text": "Find possible coherence problems", "default": true },
+        { "id": "t-sensitive", "text": "Identify sensitive topics" },
+        { "id": "t-ip", "text": "Identify sensitive topics such as intellectual property or anything that could be considered a competitive advantage" },
+        { "id": "t-scope", "text": "Tell me whether the scope is right, or whether this should be split into more than one article" }
+      ]
+    },
+    {
+      "key": "create",
+      "label": "Output",
+      "prefix": "The output should be:",
+      "multiple": true,
+      "options": [
+        { "id": "c-summary", "text": "A high-level summary of what works well and what can be improved", "default": true },
+        { "id": "c-section-by-section", "text": "A section-by-section analysis", "default": true },
+        { "id": "c-bullets", "text": "A bullet list with what works well, plus actionable suggestions for improvement", "default": true },
+        { "id": "c-priority", "text": "The three changes with the highest impact, listed first" }
+      ]
+    },
+    {
+      "key": "context",
+      "label": "Context",
+      "prefix": "Keep in mind the following context:",
+      "multiple": true,
+      "options": [
+        { "id": "x-tone", "text": "The tone of the article should be: {{tones}}", "default": true, "requires": ["tones"] },
+        { "id": "x-style", "text": "The style of the article should be: {{styles}}", "default": true, "requires": ["styles"] },
+        { "id": "x-blog", "text": "The article will be published in the {{blog_name}}", "requires": ["blog_name"] },
+        { "id": "x-blog-type", "text": "The article is meant to be a '{{blog_type}}' blog type", "requires": ["blog_type"] },
+        { "id": "x-no-invent", "text": "Any claim you make must be supported by a quote from the attached text. Do not invent" }
+      ]
+    },
+    { "key": "audience", "label": "Audience", "prefix": "About the audience of this article:", "fromConfig": "audience", "multiple": false },
+    { "key": "goal", "label": "Goal", "prefix": "And also that the ultimate goal of the article is:", "fromConfig": "goals", "multiple": false }
+  ]
+}

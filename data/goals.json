@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "goals",
+  "label": "Article's goal",
+  "help": "What the article must achieve. Keep it to one or two, three at most.",
+  "multiple": true,
+  "options": [
+    { "id": "goal-concerns", "text": "Address the audience's major concerns" },
+    { "id": "goal-inform", "text": "Inform and educate the audience on {{topic}}" },
+    { "id": "goal-try", "text": "Encourage trying {{product}}", "softRequires": ["product"] },
+    { "id": "goal-interest", "text": "Increase interest in {{topic}}" },
+    { "id": "goal-adoption", "text": "Facilitate the adoption of {{product}}", "softRequires": ["product"] },
+    { "id": "goal-useful", "text": "Provide useful information to developers" },
+    { "id": "goal-grow", "text": "Help developers grow" },
+    { "id": "goal-onboard", "text": "Convince and onboard the audience" },
+    { "id": "goal-feedback", "text": "Receive feedback from developers" },
+    { "id": "goal-trust", "text": "Gain the audience's trust and show technical expertise" },
+    { "id": "goal-belief", "text": "Change a belief or a perception" },
+    { "id": "goal-reputation", "text": "Increase {{company}}'s reputation", "requires": ["company"] },
+    { "id": "goal-craft", "text": "Demonstrate the care we put into building excellent technology" },
+    { "id": "goal-challenges", "text": "Explain how we deal with hard technical challenges" },
+    { "id": "goal-inspire", "text": "Inspire and engage the audience" },
+    { "id": "goal-support", "text": "Reduce support questions about {{topic}}" },
+    { "id": "goal-seo", "text": "Rank for a specific search intent" }
+  ]
+}

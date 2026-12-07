@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "phase-readability",
+  "order": 4,
+  "title": "Readability review",
+  "purpose": "Optimize for clarity, conciseness, and engagement while ensuring consistency.",
+  "attachmentHint": "Paste this into your AI assistant with the article attached.",
+  "needsDraft": true,
+  "preamble": "Attached you have a draft blog article.",
+  "sections": [
+    {
+      "key": "role",
+      "label": "Role",
+      "prefix": "Act as a:",
+      "multiple": true,
+      "options": [
+        { "id": "r-editor", "text": "Editorial and content specialist (technical editor, content editor, copy editor, ...)", "default": true },
+        { "id": "r-blog-reviewer", "text": "Software engineering blog reviewer" },
+        { "id": "r-busy-reader", "text": "A busy developer who will skim this on a phone" }
+      ]
+    },
+    {
+      "key": "task",
+      "label": "Task",
+      "prefix": "Help me to review the article and:",
+      "multiple": true,
+      "options": [
+        { "id": "t-feedback", "text": "Provide constructive feedback, but do not rewrite it", "default": true },
+        { "id": "t-bullets", "text": "Identify paragraphs that could be rephrased as bullet lists", "default": true },
+        { "id": "t-balance", "text": "Provide feedback to make the article strike a balance between being informative and easy to read", "default": true },
+        { "id": "t-entertaining", "text": "Suggest changes to make the article more entertaining" },
+        { "id": "t-cliffhangers", "text": "Find opportunities to add more cliffhangers" },
+        { "id": "t-headings", "text": "Suggest improvements for headings, subheadings, and paragraph transitions", "default": true },
+        { "id": "t-readability", "text": "Offer recommendations to improve readability", "default": true },
+        { "id": "t-engagement", "text": "Recommend enhancements to drive reader engagement" },
+        { "id": "t-simplify-concepts", "text": "Simplify complex technical concepts without oversimplifying" },
+        { "id": "t-jargon", "text": "Simplify {{domain}} and product-specific jargon", "default": true, "softRequires": ["domain"] },
+        { "id": "t-non-native", "text": "Simplify terms or expressions that may be difficult for non-native English speakers, such as figurative language and idioms, and propose alternatives", "default": true },
+        { "id": "t-visuals", "text": "Find opportunities to add images and diagrams" },
+        { "id": "t-rigor", "text": "Suggest how to improve readability and interest while maintaining technical rigor" },
+        { "id": "t-consistency", "text": "Suggest how to improve clarity and consistency" },
+        { "id": "t-relatable", "text": "Make the article more engaging and relatable" },
+        { "id": "t-skim", "text": "Tell me what a reader would take away if they only read the headings" },
+        { "id": "t-length", "text": "Identify the sections that could be cut without losing value" }
+      ]
+    },
+    {
+      "key": "create",
+      "label": "Output",
+      "prefix": "The output should be:",
+      "multiple": true,
+      "options": [
+        { "id": "c-section-by-section", "text": "A section-by-section analysis", "default": true },
+        { "id": "c-what-why", "text": "An explanation of what to change and why" },
+        { "id": "c-summary", "text": "A high-level summary of what works well and what can be improved" }
+      ]
+    },
+    {
+      "key": "context",
+      "label": "Context",
+      "prefix": "Keep in mind the following context:",
+      "multiple": true,
+      "options": [
+        { "id": "x-tone", "text": "The tone of the article should be: {{tones}}", "default": true, "requires": ["tones"] },
+        { "id": "x-style", "text": "The style of the article should be: {{styles}}", "requires": ["styles"] },
+        { "id": "x-blog", "text": "The article will be published in the {{blog_name}}", "requires": ["blog_name"] }
+      ]
+    },
+    { "key": "audience", "label": "Audience", "prefix": "About the audience of this article:", "fromConfig": "audience", "multiple": false },
+    { "key": "goal", "label": "Goal", "prefix": "And also that the ultimate goal of the article is:", "fromConfig": "goals", "multiple": false }
+  ]
+}

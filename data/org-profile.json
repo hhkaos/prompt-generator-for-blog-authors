@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "org-profile",
+  "label": "Publication context",
+  "description": "Values injected wherever a {{placeholder}} appears in options, templates or prompts. Empty values make the owning option auto-hide, so the app stays vendor-neutral out of the box.",
+  "fields": [
+    {
+      "key": "company",
+      "label": "Company / organization",
+      "placeholder": "Acme",
+      "value": "",
+      "help": "Used in goals and review tasks (e.g. \"Identify language that sounds overly promotional for {{company}}\")."
+    },
+    {
+      "key": "product",
+      "label": "Main product or platform",
+      "placeholder": "Acme Cloud",
+      "value": "",
+      "help": "Used when the article targets a specific product, SDK or API."
+    },
+    {
+      "key": "blog_name",
+      "label": "Blog / publication name",
+      "placeholder": "Acme Engineering blog",
+      "value": "",
+      "help": "Appears in the CONTEXT block: \"The article will be published in the {{blog_name}}\"."
+    },
+    {
+      "key": "domain",
+      "label": "Technical domain",
+      "placeholder": "cloud infrastructure",
+      "value": "",
+      "help": "Replaces generic wording like \"domain-specific jargon\" with your field (e.g. \"geospatial\", \"fintech\", \"robotics\")."
+    },
+    {
+      "key": "community_sources",
+      "label": "Community sources to mine for ideas",
+      "placeholder": "community.acme.com, stackoverflow.com, Reddit",
+      "value": "",
+      "multiline": false,
+      "help": "Used by the Ideation phase."
+    },
+    {
+      "key": "doc_domains",
+      "label": "Documentation domains",
+      "placeholder": "acme.com, developers.acme.com",
+      "value": "",
+      "help": "Used when asking the model to suggest complementary existing content."
+    },
+    {
+      "key": "competitors",
+      "label": "Comparable products the audience knows",
+      "placeholder": "Competitor A, Competitor B",
+      "value": "",
+      "help": "Feeds the audience facet \"Is also familiar with\"."
+    },
+    {
+      "key": "style_guide",
+      "label": "Style guide name",
+      "placeholder": "Acme style guidelines",
+      "value": "",
+      "help": "Feeds the CONTEXT option \"The content should follow {{style_guide}}\"."
+    }
+  ]
+}

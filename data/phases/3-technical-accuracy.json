@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "phase-technical-accuracy",
+  "order": 3,
+  "title": "Technical accuracy review",
+  "purpose": "Verify that all technical claims, explanations, and code samples are correct and up to date.",
+  "attachmentHint": "Paste this into your AI assistant with the article attached.",
+  "needsDraft": true,
+  "preamble": "Attached you have a draft blog article.",
+  "sections": [
+    {
+      "key": "role",
+      "label": "Role",
+      "prefix": "Act as a:",
+      "multiple": true,
+      "options": [
+        { "id": "r-sme", "text": "Subject-matter expert (SME) in {{topic}}", "default": true },
+        { "id": "r-senior-engineer", "text": "Senior software engineer" },
+        { "id": "r-outsider", "text": "Not related to {{company}} in any way", "requires": ["company"] },
+        { "id": "r-product-expert", "text": "An expert in {{product}}", "requires": ["product"] },
+        { "id": "r-skeptic", "text": "A skeptical senior engineer who has been burned by this kind of claim before" }
+      ]
+    },
+    {
+      "key": "task",
+      "label": "Task",
+      "prefix": "Help me to review the article and:",
+      "multiple": true,
+      "options": [
+        { "id": "t-feedback-citations", "text": "Provide constructive feedback and add citations from the provided text, but do not rewrite it", "default": true },
+        { "id": "t-no-invent", "text": "Any claim you make must be accompanied by a quote from the text provided. Do not invent", "default": true },
+        { "id": "t-skeptical", "text": "Critique the content like a skeptical audience would", "default": true },
+        { "id": "t-controversial", "text": "Highlight technical explanations that might be controversial", "default": true },
+        { "id": "t-accurate", "text": "Ensure the technical information is accurate" },
+        { "id": "t-oversimplified", "text": "Identify overly simplified explanations" },
+        { "id": "t-rigor", "text": "Evaluate and improve the content's rigor" },
+        { "id": "t-evidence", "text": "Pinpoint areas where technical details are lacking or need more evidence" },
+        { "id": "t-logic", "text": "Find areas missing logical arguments or fact-based content" },
+        { "id": "t-subjective", "text": "Find terms or parts that could be considered subjective" },
+        { "id": "t-fallacies", "text": "Review the argumentation to identify biases, personal feelings, fallacies, or assertions without sufficient support" },
+        { "id": "t-soundness", "text": "Suggest how to improve the soundness of the arguments" },
+        { "id": "t-depth", "text": "Identify sections where technical depth can be added or improved" },
+        { "id": "t-code", "text": "Verify that all technical claims, explanations, and code samples are correct and up to date" },
+        { "id": "t-uptodate", "text": "Flag anything that may be outdated, deprecated, or renamed" },
+        { "id": "t-questions", "text": "List the questions an expert reader would ask that the article does not answer" }
+      ]
+    },
+    {
+      "key": "create",
+      "label": "Output",
+      "prefix": "The output should be:",
+      "multiple": true,
+      "options": [
+        { "id": "c-summary", "text": "A high-level summary of what works well and what can be improved", "default": true },
+        { "id": "c-section-by-section", "text": "A section-by-section analysis", "default": true },
+        { "id": "c-what-why", "text": "An explanation of what to change and why" },
+        { "id": "c-risk-table", "text": "A table of claims, the quote that supports each one, and a confidence level" }
+      ]
+    },
+    {
+      "key": "context",
+      "label": "Context",
+      "prefix": "Keep in mind the following context:",
+      "multiple": true,
+      "options": [
+        { "id": "x-tone", "text": "The tone of the article should be: {{tones}}", "default": true, "requires": ["tones"] },
+        { "id": "x-style", "text": "The style of the article should be: {{styles}}", "default": true, "requires": ["styles"] },
+        { "id": "x-blog", "text": "The article will be published in the {{blog_name}}", "requires": ["blog_name"] }
+      ]
+    },
+    { "key": "audience", "label": "Audience", "prefix": "About the audience of this article:", "fromConfig": "audience", "multiple": false },
+    { "key": "goal", "label": "Goal", "prefix": "And also that the ultimate goal of the article is:", "fromConfig": "goals", "multiple": false }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "styles",
+  "label": "Article's style",
+  "help": "Optional. The structural approach of the writing. Use it when the writing style itself has to be reviewed.",
+  "multiple": true,
+  "options": [
+    { "id": "style-technical", "text": "Technical", "description": "Precise and detailed, oriented to specific topics." },
+    { "id": "style-informative", "text": "Informative", "description": "Provides relevant data and facts about a topic." },
+    { "id": "style-analytical", "text": "Analytical", "description": "Breaks down complex ideas into smaller parts for study." },
+    { "id": "style-argumentative", "text": "Argumentative", "description": "Presents a position with reasons and evidence." },
+    { "id": "style-instructional", "text": "Instructional", "description": "Offers clear steps or guidelines." },
+    { "id": "style-expository", "text": "Expository", "description": "Explains ideas or concepts clearly and logically." },
+    { "id": "style-academic", "text": "Academic", "description": "Formal and focused on objectivity, common in schoolwork." },
+    { "id": "style-descriptive", "text": "Descriptive", "description": "Focuses on detailing characteristics and qualities." },
+    { "id": "style-narrative", "text": "Narrative", "description": "Tells a story or experience in a structured way." },
+    { "id": "style-journalistic", "text": "Journalistic", "description": "Objective and direct, focused on relevant facts." },
+    { "id": "style-list", "text": "List", "description": "Presents information in an easy-to-read list format." }
+  ]
+}

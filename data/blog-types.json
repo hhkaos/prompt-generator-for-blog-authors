@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "blog-types",
+  "label": "Blog type",
+  "help": "The shape of the article. Used by the Ideation phase to ask for an outline that follows a known structure.",
+  "multiple": false,
+  "options": [
+    {
+      "id": "type-expert-roundup",
+      "text": "Expert roundups (collaborative content)",
+      "shortDescription": "For leveraging your experts' insights on industry trends.",
+      "description": "These posts compile opinions, insights, or advice from multiple subject-matter experts, providing authoritative guidance on a topic.",
+      "useWhen": "Highlighting expert knowledge, gathering diverse perspectives, or responding to industry trends.",
+      "exampleTopics": [
+        "{{domain}} trends to watch in 2026: insights from our experts",
+        "How our developers are using AI in {{domain}}",
+        "Best practices for {{topic}}: advice from the engineers who built it"
+      ],
+      "outline": [
+        "Why this question matters right now",
+        "One section per expert: who they are, their take, a quote",
+        "Patterns across the answers",
+        "What this means for the reader next week"
+      ]
+    },
+    {
+      "id": "type-deep-dive",
+      "text": "In-depth explanations or expanded definitions",
+      "shortDescription": "For defining complex concepts and product-specific terminology.",
+      "description": "These posts explain key terms, concepts, or product features in detail, helping readers understand the \"what\" and the \"why\" behind them. They can introduce a capability and its strengths, or run as a series about the engineering behind it (design patterns, good practices, optimizations, performance improvements, technical challenges).",
+      "useWhen": "Addressing commonly asked questions, clarifying industry jargon, or providing foundational knowledge.",
+      "exampleTopics": [
+        "What is {{topic}}? A deep dive into how it works",
+        "Understanding X vs. Y: when each one wins",
+        "What is {{topic}} and how does it work with {{product}}?"
+      ],
+      "outline": [
+        "The one-sentence definition",
+        "Why the naive mental model breaks",
+        "How it actually works, layer by layer",
+        "Trade-offs and limits",
+        "When you should and should not use it"
+      ]
+    },
+    {
+      "id": "type-how-to",
+      "text": "Step-by-step / how-to guide",
+      "shortDescription": "For guiding readers through a specific workflow or feature.",
+      "description": "Instructional articles that walk readers through how to accomplish a specific task, with detailed steps, screenshots, and examples. A chronological path to an end goal (solve a problem, complete a task), also known as a tutorial.",
+      "useWhen": "Helping readers solve a specific problem, complete a task, or learn best practices inside a tool.",
+      "warning": "If you publish this as a blog article instead of as documentation, check with your documentation team first: this content often belongs in the docs, where it will be maintained.",
+      "exampleTopics": [
+        "How to build {{topic}} from scratch",
+        "Step-by-step guide to building a custom app with {{product}}",
+        "How to automate {{topic}} in under 20 minutes"
+      ],
+      "outline": [
+        "What you will have built by the end (show the result first)",
+        "Prerequisites and assumptions",
+        "Numbered steps, each with the code and the why",
+        "Common errors and how to recognize them",
+        "Where to go next"
+      ]
+    },
+    {
+      "id": "type-myth-debunking",
+      "text": "Myth debunking",
+      "shortDescription": "For challenging misconceptions about your field or technology.",
+      "description": "These posts address common myths, misconceptions, or outdated information, and debunk them by demonstrating facts.",
+      "useWhen": "Educating readers and establishing authority by correcting misunderstandings.",
+      "exampleTopics": [
+        "Debunking the myth: {{topic}} is only for specialists",
+        "5 common misconceptions about {{topic}}",
+        "Why {{topic}} is more than just X"
+      ],
+      "outline": [
+        "The myth, stated fairly and in its strongest form",
+        "Where the myth came from (it was probably true once)",
+        "The evidence against it",
+        "What is actually true, with the remaining caveats"
+      ]
+    },
+    {
+      "id": "type-beginners-guide",
+      "text": "Beginner's guide or educational foundations",
+      "shortDescription": "For introducing your tools and concepts to beginners in a structured way.",
+      "description": "Introduces software, technologies, or concepts in a beginner-friendly way, breaking complex ideas into simple terms and covering fundamental concepts, definitions, and step-by-step explanations.",
+      "useWhen": "Targeting new users, developers unfamiliar with your ecosystem, or organizations exploring the space for the first time.",
+      "exampleTopics": [
+        "A beginner's guide to {{product}}: how to get started",
+        "Understanding {{domain}}: a guide for new users",
+        "Introduction to {{topic}} for developers"
+      ],
+      "outline": [
+        "The problem this technology exists to solve",
+        "The five words you need to know",
+        "Your first working example",
+        "The mistakes everyone makes at the start",
+        "A learning path for the next month"
+      ]
+    },
+    {
+      "id": "type-pillar",
+      "text": "Pillar posts",
+      "shortDescription": "For comprehensive guides that serve as a reference hub on a broad topic.",
+      "description": "Long-form, authoritative articles that cover a broad topic in depth, often acting as a hub that links to more detailed subtopics.",
+      "useWhen": "Creating evergreen content that works as a long-term reference for readers, developers, or organizations.",
+      "exampleTopics": [
+        "Everything you need to know about {{topic}}",
+        "The complete guide to building apps with {{product}}"
+      ],
+      "outline": [
+        "Scope: what this guide covers and what it does not",
+        "A map of the subtopics, each with a link out",
+        "The decision framework a reader can reuse",
+        "Reference tables, checklists",
+        "Changelog so readers trust it is maintained"
+      ]
+    },
+    {
+      "id": "type-listicle",
+      "text": "Listicles or compilation of curated content",
+      "shortDescription": "For summarizing key features, tools, or best practices in an easy-to-read format.",
+      "description": "A numbered list of tips, tools, resources, workflows, mistakes, myths, techniques, or best practices. Highly scannable and shareable.",
+      "useWhen": "Showcasing multiple ways to use a tool, sharing best practices, or helping readers discover lesser-known features.",
+      "exampleTopics": [
+        "10 time-saving tips for debugging your apps",
+        "3 ways developers can use {{product}} for free",
+        "7 essential patterns for usable and accessible interfaces"
+      ],
+      "outline": [
+        "Why this list exists and how you picked the items",
+        "One block per item: what, why it matters, how to try it",
+        "The one item most people miss",
+        "A short recap table"
+      ]
+    },
+    {
+      "id": "type-comparison",
+      "text": "Product comparisons or showdowns",
+      "shortDescription": "For helping readers choose between different tools or methodologies.",
+      "description": "These posts compare two or more tools, features, or methodologies, helping readers understand their differences and choose the right approach, for example understanding the differences between APIs, SDKs, or architectures.",
+      "useWhen": "Readers need help deciding which tool, API, or workflow best suits their needs.",
+      "exampleTopics": [
+        "X vs. Y: which one is right for your organization?",
+        "Comparing {{product}} and the alternatives for {{topic}}",
+        "Which approach should you use for {{topic}}?"
+      ],
+      "outline": [
+        "The decision the reader is actually facing",
+        "The comparison criteria, stated before any verdict",
+        "Side-by-side comparison table",
+        "Where each option genuinely wins (including the one you did not build)",
+        "A recommendation per reader profile"
+      ]
+    },
+    {
+      "id": "type-case-study",
+      "text": "Case studies or real-world examples",
+      "shortDescription": "For showcasing how your products solve real-world problems.",
+      "description": "A case study is a how-to post backed up with a real example. It highlights successful projects, innovative applications, or customer stories that demonstrate how the tools were used effectively.",
+      "useWhen": "Showing real-world impact, increasing credibility, and inspiring new users.",
+      "exampleTopics": [
+        "How team X cut Y by 40% using {{product}}",
+        "How a small team shipped {{topic}} in six weeks",
+        "Building a production dashboard: what we learned"
+      ],
+      "outline": [
+        "The situation and the constraint",
+        "What they tried first and why it failed",
+        "The approach they landed on, with architecture",
+        "Measured results",
+        "What they would do differently"
+      ]
+    },
+    {
+      "id": "type-follow-up",
+      "text": "Action-oriented follow-up content",
+      "shortDescription": "For guiding readers on next steps after a major task or milestone.",
+      "description": "These posts help readers understand what they should do after completing a specific task, event, or implementation.",
+      "useWhen": "Readers need guidance on best practices, troubleshooting, or further optimizations.",
+      "exampleTopics": [
+        "Things to do after setting up {{product}}",
+        "What to do after deploying your first app",
+        "Steps to take after completing your first {{topic}} project"
+      ],
+      "outline": [
+        "You just shipped X, congratulations, here is what breaks next",
+        "The checklist, ordered by risk",
+        "Monitoring and signals to watch",
+        "When to revisit the design"
+      ]
+    },
+    {
+      "id": "type-storytelling",
+      "text": "Storytelling",
+      "shortDescription": "For developer storytelling: inspiring and arousing interest in newcomers to the field.",
+      "description": "Narrative-driven content, mainly used to inspire and to spark interest among developers who are not yet part of your field or ecosystem.",
+      "useWhen": "Reaching audiences that would skip a tutorial, building emotional connection, sharing a hard-won lesson.",
+      "exampleTopics": [
+        "The bug that took us three weeks to find",
+        "How we rewrote {{topic}} without taking the service down",
+        "Why we deleted 40% of our codebase"
+      ],
+      "outline": [
+        "Open in the middle of the trouble",
+        "The stakes: what would happen if it stayed broken",
+        "The investigation, including the wrong turns",
+        "The resolution",
+        "The transferable lesson"
+      ]
+    }
+  ]
+}
