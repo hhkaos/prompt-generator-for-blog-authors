@@ -61,6 +61,10 @@ This repo is set up so that AI assistants working in it check Calcite's API agai
 
 See [`SPEC.md` §14](SPEC.md) for the working agreement.
 
+## License
+
+[Apache-2.0](LICENSE). Fork it, edit the JSON, deploy your own.
+
 ## Credits
 
-Calcite Design System and the bundled agent skill are by [Esri](https://github.com/Esri/esri-developer-agent-skills), licensed Apache-2.0.
+Calcite Design System and the bundled agent skill are by [Esri](https://github.com/Esri/esri-developer-agent-skills), also licensed Apache-2.0.
