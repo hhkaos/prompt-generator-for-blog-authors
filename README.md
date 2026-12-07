@@ -32,7 +32,7 @@ All options live in reviewable JSON under [`data/`](data/) — no option text is
 | [`data/tones.json`](data/tones.json) | 50 tones, each with a description and an example |
 | [`data/styles.json`](data/styles.json) | 11 writing styles with descriptions |
 | [`data/blog-types.json`](data/blog-types.json) | 11 blog types with descriptions, "use when", example topics, and a suggested outline |
-| [`data/phases/`](data/phases/) | The five phases and every selectable prompt line |
+| [`data/phases/`](data/phases/) | The five phases, every selectable prompt line, and 3 presets per phase |
 | [`data/org-profile.json`](data/org-profile.json) | The `{{placeholder}}` definitions |
 
 ### Vendor-neutral by default
@@ -43,7 +43,9 @@ Options that refer to a company, product, or technical domain use `{{placeholder
 
 React 19 + TypeScript + Vite, with [Calcite Design System](https://developers.arcgis.com/calcite-design-system/) for the UI, deployed as a static site to GitHub Pages. State lives in `localStorage`; sharing happens through explicit JSON export/import. No backend, no accounts, no telemetry, and the app never calls an LLM — it only generates prompts for you to paste.
 
-See [`SPEC.md`](SPEC.md) for the full design: data model, prompt assembly algorithm, import conflict resolution, and milestones.
+Each phase opens showing a finished prompt, with a preset dropdown (*Standard review*, *Outsider skeptic*, *Claim audit*, *Skimmer test*, …) as the primary control. Per-line control exists behind **Customize**, but it is not the default interaction.
+
+See [`SPEC.md`](SPEC.md) for the full design: user flows, data model, prompt assembly algorithm, presets and defaults, import conflict resolution, and milestones.
 
 ## Contributing to the content
 
@@ -55,6 +57,7 @@ This repo is set up so that AI assistants working in it check Calcite's API agai
 
 - [`.mcp.json`](.mcp.json) — Esri's developer documentation MCP server (no auth, no cost)
 - [`.claude/skills/build-with-calcite-design-system/`](.claude/skills/) — Esri's Calcite agent skill (Apache-2.0)
+- [`docs/knowhow/`](docs/knowhow/) — accumulated project know-how: pitfalls, taste, and approaches already rejected, so they are not re-proposed every session
 
 See [`SPEC.md` §14](SPEC.md) for the working agreement.
 

@@ -14,11 +14,27 @@
       "prefix": "Act as a:",
       "multiple": true,
       "options": [
-        { "id": "r-editor", "text": "Editorial and content specialist (technical editor, content editor, copy editor, ...)" },
-        { "id": "r-seo", "text": "Search engine optimization (SEO) expert" },
-        { "id": "r-a11y", "text": "Accessibility and compliance reviewer (accessibility specialist, legal reviewer)" },
-        { "id": "r-legal", "text": "Legal and compliance reviewer" },
-        { "id": "r-devrel", "text": "Developer advocate", "default": true }
+        {
+          "id": "r-editor",
+          "text": "Editorial and content specialist (technical editor, content editor, copy editor, ...)"
+        },
+        {
+          "id": "r-seo",
+          "text": "Search engine optimization (SEO) expert"
+        },
+        {
+          "id": "r-a11y",
+          "text": "Accessibility and compliance reviewer (accessibility specialist, legal reviewer)"
+        },
+        {
+          "id": "r-legal",
+          "text": "Legal and compliance reviewer"
+        },
+        {
+          "id": "r-devrel",
+          "text": "Developer advocate",
+          "default": true
+        }
       ]
     },
     {
@@ -27,21 +43,74 @@
       "prefix": "Help me to do a final review of this article and:",
       "multiple": true,
       "options": [
-        { "id": "t-feedback", "text": "Provide constructive feedback, but do not rewrite it", "default": true },
-        { "id": "t-tone-check", "text": "Check that the tone of the article is: {{tones}}", "default": true, "requires": ["tones"] },
-        { "id": "t-conversational", "text": "Recommend changes to make the tone conversational yet professional" },
-        { "id": "t-fluff", "text": "Identify marketing fluff and suggest improvements", "default": true },
-        { "id": "t-filler", "text": "Identify filler words, buzzwords, and ambiguity, and suggest improvements", "default": true },
-        { "id": "t-promotional", "text": "Look for anything that could be considered overly promotional, commercial, or salesy", "default": true },
-        { "id": "t-grammar", "text": "Correct any grammatical errors or typos" },
-        { "id": "t-punctuation", "text": "Ensure the text follows appropriate punctuation rules" },
-        { "id": "t-seo", "text": "Provide feedback to improve the article's search engine performance" },
-        { "id": "t-titles", "text": "Provide alternative titles" },
-        { "id": "t-hooks", "text": "Propose titles using numbers, calls to action, or curiosity gaps" },
-        { "id": "t-sharing", "text": "Drive higher reader interaction and sharing" },
-        { "id": "t-inclusive", "text": "Ensure the text uses inclusive language" },
-        { "id": "t-tags", "text": "Generate 10 technical tags, excluding the product name and the company name" },
-        { "id": "t-alt-text", "text": "Check that every image has useful alt text and that headings form a valid hierarchy" }
+        {
+          "id": "t-feedback",
+          "text": "Provide constructive feedback, but do not rewrite it",
+          "default": true
+        },
+        {
+          "id": "t-tone-check",
+          "text": "Check that the tone of the article is: {{tones}}",
+          "default": true,
+          "requires": [
+            "tones"
+          ]
+        },
+        {
+          "id": "t-conversational",
+          "text": "Recommend changes to make the tone conversational yet professional"
+        },
+        {
+          "id": "t-fluff",
+          "text": "Identify marketing fluff and suggest improvements",
+          "default": true
+        },
+        {
+          "id": "t-filler",
+          "text": "Identify filler words, buzzwords, and ambiguity, and suggest improvements",
+          "default": true
+        },
+        {
+          "id": "t-promotional",
+          "text": "Look for anything that could be considered overly promotional, commercial, or salesy",
+          "default": true
+        },
+        {
+          "id": "t-grammar",
+          "text": "Correct any grammatical errors or typos"
+        },
+        {
+          "id": "t-punctuation",
+          "text": "Ensure the text follows appropriate punctuation rules"
+        },
+        {
+          "id": "t-seo",
+          "text": "Provide feedback to improve the article's search engine performance"
+        },
+        {
+          "id": "t-titles",
+          "text": "Provide alternative titles"
+        },
+        {
+          "id": "t-hooks",
+          "text": "Propose titles using numbers, calls to action, or curiosity gaps"
+        },
+        {
+          "id": "t-sharing",
+          "text": "Drive higher reader interaction and sharing"
+        },
+        {
+          "id": "t-inclusive",
+          "text": "Ensure the text uses inclusive language"
+        },
+        {
+          "id": "t-tags",
+          "text": "Generate 10 technical tags, excluding the product name and the company name"
+        },
+        {
+          "id": "t-alt-text",
+          "text": "Check that every image has useful alt text and that headings form a valid hierarchy"
+        }
       ]
     },
     {
@@ -50,10 +119,24 @@
       "prefix": "The output should be:",
       "multiple": true,
       "options": [
-        { "id": "c-summary", "text": "A high-level summary of what works well and what can be improved", "default": true },
-        { "id": "c-section-by-section", "text": "A section-by-section analysis" },
-        { "id": "c-what-why", "text": "An explanation of what to change and why" },
-        { "id": "c-suggestions", "text": "Concrete suggested wording for each proposed change", "default": true }
+        {
+          "id": "c-summary",
+          "text": "A high-level summary of what works well and what can be improved",
+          "default": true
+        },
+        {
+          "id": "c-section-by-section",
+          "text": "A section-by-section analysis"
+        },
+        {
+          "id": "c-what-why",
+          "text": "An explanation of what to change and why"
+        },
+        {
+          "id": "c-suggestions",
+          "text": "Concrete suggested wording for each proposed change",
+          "default": true
+        }
       ]
     },
     {
@@ -62,12 +145,117 @@
       "prefix": "Keep in mind the following context:",
       "multiple": true,
       "options": [
-        { "id": "x-style", "text": "The style of the article should be: {{styles}}", "default": true, "requires": ["styles"] },
-        { "id": "x-style-guide", "text": "The content should follow {{style_guide}}", "requires": ["style_guide"] },
-        { "id": "x-blog", "text": "The article will be published in the {{blog_name}}", "requires": ["blog_name"] }
+        {
+          "id": "x-style",
+          "text": "The style of the article should be: {{styles}}",
+          "default": true,
+          "requires": [
+            "styles"
+          ]
+        },
+        {
+          "id": "x-style-guide",
+          "text": "The content should follow {{style_guide}}",
+          "requires": [
+            "style_guide"
+          ]
+        },
+        {
+          "id": "x-blog",
+          "text": "The article will be published in the {{blog_name}}",
+          "requires": [
+            "blog_name"
+          ]
+        }
       ]
     },
-    { "key": "audience", "label": "Audience", "prefix": "About the audience of this article:", "fromConfig": "audience", "multiple": false },
-    { "key": "goal", "label": "Goal", "prefix": "And also that the ultimate goal of the article is:", "fromConfig": "goals", "multiple": false }
+    {
+      "key": "audience",
+      "label": "Audience",
+      "prefix": "About the audience of this article:",
+      "fromConfig": "audience",
+      "multiple": false
+    },
+    {
+      "key": "goal",
+      "label": "Goal",
+      "prefix": "And also that the ultimate goal of the article is:",
+      "fromConfig": "goals",
+      "multiple": false
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset-final-pass-standard-final-pass",
+      "name": "Standard final pass",
+      "description": "Fluff, filler, and promotional language, with concrete suggested wording.",
+      "sections": {
+        "role": [
+          "r-devrel"
+        ],
+        "task": [
+          "t-feedback",
+          "t-tone-check",
+          "t-fluff",
+          "t-filler",
+          "t-promotional"
+        ],
+        "create": [
+          "c-summary",
+          "c-suggestions"
+        ],
+        "context": [
+          "x-style"
+        ]
+      },
+      "isShippedDefault": true
+    },
+    {
+      "id": "preset-final-pass-fluff-removal",
+      "name": "Fluff removal",
+      "description": "The narrowest and fastest: buzzwords, marketing language, and ambiguity only.",
+      "sections": {
+        "role": [
+          "r-devrel",
+          "r-editor"
+        ],
+        "task": [
+          "t-feedback",
+          "t-fluff",
+          "t-filler",
+          "t-promotional",
+          "t-conversational"
+        ],
+        "create": [
+          "c-summary",
+          "c-suggestions"
+        ]
+      }
+    },
+    {
+      "id": "preset-final-pass-publish-checklist",
+      "name": "Publish checklist",
+      "description": "The mechanical last pass: grammar, punctuation, inclusive language, alt text, SEO, titles, and tags.",
+      "sections": {
+        "role": [
+          "r-editor",
+          "r-seo",
+          "r-a11y"
+        ],
+        "task": [
+          "t-grammar",
+          "t-punctuation",
+          "t-inclusive",
+          "t-alt-text",
+          "t-seo",
+          "t-titles",
+          "t-tags"
+        ],
+        "create": [
+          "c-suggestions",
+          "c-what-why"
+        ]
+      }
+    }
   ]
 }

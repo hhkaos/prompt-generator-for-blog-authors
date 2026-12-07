@@ -28,12 +28,60 @@ Everything lives in the browser (`localStorage`). Nothing is uploaded anywhere. 
 
 ---
 
+### Success criteria
+
+v1 succeeded if both of these are true:
+
+1. **It replaces the spreadsheet for its author.** Three consecutive articles written and reviewed with the app, without reopening the original sheet.
+2. **The reviews it produces catch real problems.** Issues surface that the author would otherwise have shipped.
+
+These two were chosen over adoption metrics, and that choice has teeth: when a milestone runs long, **cut sharing polish before cutting either the speed of the configure → copy path or the quality of the content in `/data`**. A tool that is fast and gives good prompts but shares awkwardly still passes. One that shares beautifully and produces mediocre reviews fails.
+
+---
+
+## 1.1 Key user flows
+
+### Flow A — First article (the only flow that must work with zero explanation)
+
+1. Open the app. Empty state, two buttons. Click **New article**.
+2. Type a title. Leave the description empty. Confirm.
+3. The setup step shows four questions (audience, goal, tone, style), each pre-filled with the shipped defaults. Adjust the audience roles, leave the rest. Continue.
+4. The workspace opens on **Phase 1 · Ideation**, showing a complete, ready prompt.
+5. Click **Copy prompt**. Paste into an assistant.
+
+Five steps, two of them typing. Nothing in this flow requires understanding what a "phase" is or opening a single accordion.
+
+### Flow B — Reviewing a draft (the flow that happens most often)
+
+1. Open the app, pick the article from the list.
+2. Click **Phase 3 · Technical accuracy review**. A complete prompt is already there.
+3. Optionally pick a different **preset** from the phase's dropdown — for example *Skeptical expert* instead of *Standard*.
+4. **Copy prompt**, attach the draft in the assistant, send.
+5. Repeat for phases 4 and 5 without touching configuration.
+
+Three clicks per phase. This is the flow the §3.3 layout optimizes for, and the reason options are not visible by default.
+
+### Flow C — Starting from a previous article
+
+1. **New article** → title → **Start from: a previous article** → pick it.
+2. The whole configuration and every phase selection carry over. Edit the audience if the new piece targets someone else.
+3. Go straight to a phase and copy.
+
+### Flow D — Adopting a team standard
+
+1. **Data** → **Import** → paste a raw URL (or pick a file).
+2. Review what would change; resolve conflicts.
+3. Import. Existing articles keep working, now assembled from the team's lines.
+
+---
+
 ## 2. Design principles
 
 | Principle | Consequence |
 |---|---|
 | **Never overwhelm** | Each phase shows 4–17 options per section, but sections start collapsed with a count badge (`Task 5/14`). Sensible defaults are pre-checked (the spreadsheet's checked rows), so a brand-new article already produces a usable prompt with zero clicks. |
-| **Show the result immediately** | The prompt preview is always visible next to the controls and updates on every toggle. No "Generate" button; copy is the only commitment. |
+| **Show the result immediately** | The prompt is the screen. It is rendered the moment a phase opens and updates on every change. No "Generate" button; copy is the only commitment. |
+| **Presets before toggles** | Per-line control exists, but it is not the default interaction. The spreadsheet used checkboxes because a spreadsheet has nothing else; an app can offer named presets and hide the 14 individual lines behind **Customize**. See §6.3. |
 | **One source of truth for content** | All predefined options live in reviewable JSON files under `/data`. No option text is hardcoded in components. |
 | **Vendor-neutral by default** | Options referring to a company, product, or domain use `{{placeholders}}`. If the user has not filled the relevant field in **Publication context**, the option is hidden (see §6.2). The app is useful for any blog out of the box, and becomes specific once configured. |
 | **Progressive disclosure of expertise** | Tones and styles carry descriptions and examples, so an author who does not know what "expository" means can still choose well. |
@@ -151,8 +199,8 @@ Two rules from the skill that are easy to violate here: set `text` on **every** 
 
 Calcite's guidance for authoring and configuration workflows is explicit, and it inverts the emphasis of the §4 wireframe: *make the preview the main focus, and use a Shell Panel for the configuration controls.* So:
 
-- The **prompt preview** lives in the Shell's default content area. It is the thing the author is actually producing.
-- The **option sections** live in `panel-start`, resizable, as `calcite-block`s inside a `calcite-panel`.
+- The **prompt** lives in the Shell's default content area. It is the thing the author is actually producing, and it is visible on arrival without any interaction.
+- The **option sections** live in `panel-start`, resizable, as `calcite-block`s inside a `calcite-panel`. **The panel starts collapsed**, opened by **Customize**, which carries the line count (`Customize (13 lines)`). Once an author opens it, that preference sticks per phase — someone who customizes once usually keeps customizing.
 - **Copy prompt** is the equivalent of save/publish in that pattern: always visible, never behind an overflow menu. Secondary actions (format menu, download, export) may overflow.
 - Phase `calcite-tabs` stay above both, since switching phase changes both panes.
 
@@ -219,32 +267,54 @@ Four places, no more:
 
 This is where authors spend all their time.
 
+Default state — the prompt occupies the screen, configuration is one click away:
+
 ```
 ┌ Vector tiles 101                             [Archive] [Export] ┐
-│ Setup ✓ Audience · Goal · Tone · Style                 [Edit ▸] │   ← collapsed summary bar
+│ Setup ✓ Audience · Goal · Tone · Style                 [Edit ▸] │  ← collapsed summary bar
 ├─────────────────────────────────────────────────────────────────┤
 │ ① Ideation  ② Initial review  ③ Technical  ④ Readability  ⑤ Final│  ← phase tabs
-├───────────────────────────────┬─────────────────────────────────┤
-│ Purpose: Ensure the content   │  PROMPT                         │
-│ aligns with the intended      │  ┌───────────────────────────┐  │
-│ audience, purpose, and scope. │  │ Attached you have a draft │  │
-│                               │  │ blog article.             │  │
-│ ▸ Role              3/8       │  │                           │  │
-│ ▾ Task              5/12      │  │ Act as a:                 │  │
-│   ☑ Provide constructive…     │  │ - Software engineer       │  │
-│   ☐ Assess the overall flow…  │  │ - With expertise in …     │  │
-│   ☑ Identify gaps…            │  │ …                         │  │
-│   + Add your own line         │  └───────────────────────────┘  │
-│ ▸ Output            3/4       │  1,240 chars · ~310 tokens      │
-│ ▸ Context           2/5       │  [ Copy prompt ] [ Markdown ▾ ] │
-│ ▸ Audience · Goal   (setup ↗) │                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ Ensure the content aligns with the intended audience, purpose,   │
+│ and technical scope.                                             │
+│                                                                  │
+│ Preset:  [ Standard review              ▾ ]   [ Customize (13) ] │
+│ ┌──────────────────────────────────────────────────────────────┐ │
+│ │ Attached you have a draft blog article.                      │ │
+│ │                                                              │ │
+│ │ Act as a:                                                    │ │
+│ │ - Software engineer                                          │ │
+│ │ - With expertise in editorial and content review skills      │ │
+│ │ - Developer advocate                                         │ │
+│ │ …                                                            │ │
+│ └──────────────────────────────────────────────────────────────┘ │
+│ 1,240 chars · ~310 tokens · attach your draft before sending     │
+│ [ Copy prompt ]  [ Markdown ▾ ]                                  │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+After **Customize** — the panel opens on the start side, the prompt stays the main area:
+
+```
+┌───────────────────────────────┬─────────────────────────────────┐
+│ ▸ Role              3/8       │  Attached you have a draft      │
+│ ▾ Task              5/12      │  blog article.                  │
+│   ☑ Provide constructive…     │                                 │
+│   ☐ Assess the overall flow…  │  Act as a:                      │
+│   ☑ Identify gaps…            │  - Software engineer            │
+│   + Add your own line         │  - With expertise in …          │
+│ ▸ Output            3/4       │  …                              │
+│ ▸ Context           2/5       │                                 │
+│ ▸ Audience · Goal   (setup ↗) │  [ Copy prompt ] [ Markdown ▾ ] │
+│ [ Save as preset… ]           │                                 │
 └───────────────────────────────┴─────────────────────────────────┘
 ```
 
 Behavior:
 
 - **Setup bar** is collapsed by default once filled, and expands into the configuration editor (§5.2) in place — never a separate page, so the author never loses the phase they were on.
-- **Left pane**: one accordion section per prompt block (`Role`, `Task`, `Output`, `Context`), each with a `checked/total` badge. `Audience` and `Goal` sections are read-only here and link up to the setup bar — they come from the shared configuration, exactly as the spreadsheet copied them across tabs.
+- **Preset dropdown** is the primary control of the phase, not a power-user feature. It lists the shipped presets for that phase, then the author's saved ones, then **From another article…**, then **Save current as preset…**. Picking one replaces the phase's selection; the prompt updates immediately. See §6.3.
+- **Configuration panel** (after Customize): one accordion section per prompt block (`Role`, `Task`, `Output`, `Context`), each with a `checked/total` badge. `Audience` and `Goal` sections are read-only here and link up to the setup bar — they come from the shared configuration, exactly as the spreadsheet copied them across tabs.
 - Each section has **+ Add your own line**: free text, stored on the blog (not the global library) unless the user clicks "Save to library".
 - Option rows with a description (tones, styles, blog types) show a small `ⓘ` that reveals it inline; no tooltips as the only carrier of information.
 - **Right pane**: monospace-free, comfortable reading width (~65ch), `line-height: 1.6`, scrollable, with the block that changed last briefly highlighted so the user sees cause and effect.
@@ -291,7 +361,22 @@ interface Library {
   lists: Record<ListId, OptionList>;    // 'audience-roles' | 'goals' | 'tones' | 'styles' | facet ids
   blogTypes: BlogType[];
   phases: Phase[];
+  presets: PhasePreset[];               // shipped (from /data) + author-saved, see §6.3
   defaults: AuthorDefaults;             // the author's own starting point, see §6.3
+}
+
+/**
+ * A named, sparse selection for one phase. Sections absent from `sections`
+ * keep the phase defaults, so a preset never has to restate shared lines.
+ */
+interface PhasePreset {
+  id: Id;
+  phaseId: Id;
+  name: string;
+  description: string;
+  sections: Partial<Record<string, Selection | Id[]>>;  // Id[] in /data, normalized to Selection on load
+  isShippedDefault?: boolean;           // true for the one preset equal to the `default: true` set
+  origin: 'default' | 'custom';
 }
 
 /**
@@ -379,6 +464,9 @@ interface Selection {
 
 interface PhaseState {
   sections: Record<string, Selection>;
+  presetId?: Id;                                // the preset last applied
+  presetDiverged?: boolean;                     // selection edited since; shows "(modified)"
+  customizeOpen?: boolean;                      // sticky per phase, see §3.3
   touched: boolean;                             // drives the "phase used" dots on the card
   lastCopiedAt?: ISODate;
 }
@@ -392,7 +480,7 @@ interface PhaseState {
 
 ### 6.1 The `/data` files
 
-Already authored, generalized from the spreadsheet with Esri-specific wording replaced by placeholders. Counts: 13 audience roles, 14 audience facets, 17 goals, 50 tones (each with description and example), 11 styles, 11 blog types, 5 phases. Options that were checked in the spreadsheet carry `"default": true`, so a fresh blog reproduces the spreadsheet's starting point.
+Already authored, generalized from the spreadsheet with Esri-specific wording replaced by placeholders. Counts: 13 audience roles, 14 audience facets, 17 goals, 50 tones (each with description and example), 11 styles, 11 blog types, 5 phases, 15 presets (3 per phase). Options that were checked in the spreadsheet carry `"default": true`, so a fresh blog reproduces the spreadsheet's starting point.
 
 Two tone duplicates in the source (`Warm`, `Humorous`) were merged into one entry each with the descriptions combined. Typos were corrected (`Perfomance` → `Performance`, `Easiness of integration` → `Ease of integration`, `mayor concerns` → `major concerns`, `It's` → `Its` where possessive).
 
@@ -416,23 +504,55 @@ Multi-value placeholders (`{{tones}}`, `{{styles}}`, `{{values}}`) join with `, 
 
 **Why this design:** it is the one mechanism that makes the app both vendor-neutral and as specific as the original spreadsheet. Fill in Publication context once, and every phase inherits it; leave it empty, and the app silently behaves like a generic blog tool.
 
-### 6.3 Three layers of defaults
+### 6.3 Presets, defaults, and reuse
 
-Resolution for whether an option starts checked in a new blog:
+Three mechanisms, each answering a different question. Keeping them distinct is what lets the UI be prompt-first: the author picks a named preset instead of reading 14 checkboxes.
+
+| Mechanism | Answers | Scope | Where |
+|---|---|---|---|
+| **Preset** | *"review it this way"* | One phase | Dropdown at the top of the phase, §4.2 |
+| **My defaults** | *"this is how I always review"* | Any section, config or phase | `Set as my default` in a section's `⋯` |
+| **Start from** | *"this article is like that one"* | A whole blog | New-article dialog, §4.1 |
+
+#### Presets
+
+A preset is a **named, sparse set of selections for one phase**. Sparse matters: a preset names only the sections it cares about, and any section it does not name keeps the defaults. That is why `Publish checklist` can redefine Role, Task, and Output without restating the tone and style lines that every phase shares.
+
+Three ship per phase, authored in `data/phases/*.json` under `presets`, with every option id validated against that phase's own option set:
+
+| Phase | Presets |
+|---|---|
+| 1 · Ideation | Standard outline · Idea mining · Intro & outro rescue |
+| 2 · Initial review | Standard review · Outsider skeptic · Scope & structure |
+| 3 · Technical accuracy | Standard accuracy · Claim audit · Depth & rigor |
+| 4 · Readability | Standard readability · Skimmer test · Plain English |
+| 5 · Final pass | Standard final pass · Fluff removal · Publish checklist |
+
+The first preset in each phase carries `isShippedDefault: true` and is exactly the set of options flagged `default: true` — one concept, not two, so there is no way for them to disagree.
+
+The dropdown also offers **From another article…** (copy that phase's selection from an existing blog) and **Save current as preset…** (name the current selection; stored in `library.presets`, exportable, importable). Selecting a preset is a plain state replacement: the author can then open Customize and diverge, at which point the dropdown shows `Standard review (modified)`.
+
+**Why presets are core rather than the M5 feature they were in the previous draft.** The §1.1 flows settle it: Flow B happens several times per article and used to require either accepting whatever was checked or opening four accordions. A named dropdown collapses that into one click, and the preset names do a second job — *Outsider skeptic*, *Skimmer test*, *Claim audit* teach an author that there is more than one way to review a draft, which a checkbox list never communicates.
+
+#### Defaults resolution
+
+Whether an option starts checked in a new blog:
 
 ```
-shipped default  (/data, "default": true)
+shipped default  (/data, "default": true — i.e. the first preset)
       ↓ overridden by
 author default   (library.defaults, written by "Set as my default")
       ↓ overridden by
 start-from-blog  (an explicit copy of a previous article's selection)
+      ↓ overridden by
+preset selection (an explicit choice inside a phase, at any time)
 ```
 
 The shipped layer is read-only and always recoverable, which is what makes experimenting with the other two safe. The author layer is a sparse overlay: it stores only the sections the author has explicitly promoted, so unpromoted sections keep tracking the shipped defaults and benefit from future updates to `/data`.
 
 **Why both mechanisms, and why they are not the same thing.** Saved defaults answer *"this is how I always review"* — a stable preference that should apply to every future article. Starting from a previous article answers *"this one is like that one"* — a one-off clone, usually because the audience or the series matches. Collapsing them into a single feature would force the author to either re-tune every new article or to promote a one-off choice into a permanent rule. Both are one click here.
 
-**Why not named presets.** A full preset manager ("Developer tutorial preset", "Release note preset") is the obvious next step, and it is deliberately deferred to M5. Most authors write for one or two recurring audiences; "my defaults" plus "start from a previous article" covers that without adding a third entity to learn. If authors start asking for it, the data model already supports it: a preset is just a named `BlogConfig` + `phaseStates` pair, which is exactly what `startFrom` already copies.
+**Why all three, and not one.** Collapsing them would force the author to either re-tune every new article, or promote a one-off choice into a permanent rule, or lose the ability to say "this one is like that one". Each is one click, and each is reversible.
 
 ### 6.4 Optional domain packs (nice-to-have, post-v1)
 
@@ -531,7 +651,7 @@ One envelope for every scope, so there is one importer:
   "format": "blog-prompt-generator",
   "schemaVersion": 1,
   "exportedAt": "2026-12-07T10:00:00Z",
-  "scope": "blog" | "blogs" | "library" | "list" | "blog-type" | "phase" | "profile" | "defaults" | "all",
+  "scope": "blog" | "blogs" | "library" | "list" | "blog-type" | "phase" | "preset" | "profile" | "defaults" | "all",
   "label": "Vector tiles 101",
   "payload": { "blogs": [...], "library": {...}, "orgProfile": {...} }
 }
@@ -548,7 +668,7 @@ Reachable from the obvious place, never only from a settings page:
 | One phase configuration | Workspace → phase `⋯` → Export this phase |
 | One blog (config + all phases) | Blog card `⋯` / workspace header → Export |
 | Several blogs | Blogs list → select mode → Export selected |
-| One list / blog type / custom phase | Library → item `⋯` → Export |
+| One list / blog type / preset / custom phase | Library → item `⋯` → Export |
 | My defaults | Library → Defaults tab → Export my defaults |
 | Whole library (no blogs) | Library → Export library (includes `defaults`) |
 | Everything | Data → Export everything (the backup path) |
@@ -559,13 +679,38 @@ Exports omit empty optional fields to keep diffs readable — these files are me
 
 Importing is the one destructive-capable operation, so it is a two-step flow with a dry run.
 
-**Step 1 — Review.** Drop or pick a file. The app validates, then shows what would happen:
+**Step 0 — Source.** Either a local file, or a URL:
+
+```
+Import
+ ( ) From file…
+ (•) From URL
+     https://raw.githubusercontent.com/org/blog-standards/main/defaults.json
+     ⚠ Fetches from an external host when you click Import. Nothing is sent.
+```
+
+The URL option is what makes a team standard maintainable: the JSON lives in a repo, changes go through pull requests, and each author re-imports when they choose to. **This does not put configuration in the URL** — that would be the hash-fragment approach, which dies on URL length limits and is rejected in §13. This is a `fetch()` of a hosted file, with no size limit.
+
+Verified CORS behavior, which constrains the implementation:
+
+| Host | `Access-Control-Allow-Origin` | Usable from a static page |
+|---|---|---|
+| `raw.githubusercontent.com` | `*` | Yes |
+| `gist.githubusercontent.com` | `*` | Yes |
+| `github.com/<org>/<repo>/raw/…` | absent, 302 to raw | **No** — the redirect has no CORS header, so the fetch fails |
+
+So the app **normalizes** pasted GitHub URLs before fetching: `github.com/<o>/<r>/blob/<ref>/<path>` and `.../raw/<ref>/<path>` both rewrite to `raw.githubusercontent.com/<o>/<r>/<ref>/<path>`. Pasting the URL from a browser address bar is what authors will actually do, and failing on it would make the feature look broken. Other hosts are attempted as-is; a CORS failure is reported as *"That host does not allow the app to read the file. Download it and use **From file** instead."* — never as a generic network error, because the fix is specific and the user can act on it.
+
+No fetch happens until the user clicks Import, the URL is never stored unless the import succeeds, and the last successful URL is remembered per import source so re-pulling a standard is one click.
+
+**Step 1 — Review.** Drop or pick a file, or fetch the URL. The app validates, then shows what would happen:
 
 ```
 Import review — team-standard.json  (schema v1, exported 2026-12-01)
 
   Blogs            3 new    1 conflict
   Blog types       7 new    2 conflicts
+  Presets          4 new    1 conflict
   Audience roles   0 new    1 conflict
   Publication context       1 conflict
 
@@ -646,11 +791,11 @@ restore it or keep editing at any time.
 | # | Scope | Done when |
 |---|---|---|
 | **M0 — Shell** | Vite + React 19 + TS scaffold, Calcite 5.2 installed with the Custom Elements build, assets vendored to `public/assets`, `setAssetPath` wired to `BASE_URL`, `useCalciteEvent` hook, `calcite-shell` layout per §3.3, GitHub Pages Action with correct `base`, skill validation checklist passing | A deployed empty shell renders Calcite components in both modes |
-| **M1 — Core loop** | Data loading + zod schemas, blogs CRUD, configuration editor, 5 phases, assembly engine, preview, copy, `localStorage` | An author can reproduce their spreadsheet workflow end to end |
-| **M2 — Sharing** | Export all scopes, import with preview and three resolutions, undo, reset | Two people can share a standard without losing their own work |
-| **M3 — Ownership** | Library editing (lists, blog types, custom phases), per-blog custom lines, "Save to library", Publication context UI, **author defaults ("Set as my default" + Defaults tab) and Start-from on new blogs** | The app no longer needs a code change to fit a new team, and a returning author gets their own starting point |
+| **M1 — Core loop** | Data loading + zod schemas, blogs CRUD, configuration editor, 5 phases, **shipped presets + the prompt-first layout of §3.3**, assembly engine, copy, `localStorage` | Flows A and B of §1.1 work end to end, three clicks per phase |
+| **M2 — Sharing** | Export all scopes, import from file **and from URL with GitHub normalization**, preview with three resolutions, undo, reset | Two people can share a standard without losing their own work |
+| **M3 — Ownership** | Library editing (lists, blog types, custom phases), per-blog custom lines, "Save to library", Publication context UI, **author defaults ("Set as my default" + Defaults tab), Save-current-as-preset, From-another-article, and Start-from on new blogs** | The app no longer needs a code change to fit a new team, and a returning author gets their own starting point |
 | **M4 — Polish** | Archiving with URL, mode toggle, mobile layout (`calcite-shell-panel` collapse behavior), token estimate, markdown export, a11y pass, Playwright smoke test | Ready to share publicly |
-| **M5 — Optional** | Domain packs, deep-link hash routes, **named presets** (§6.3), prompt history (last 5 copied per phase) | — |
+| **M5 — Optional** | Domain packs, deep-link hash routes, prompt history (last 5 copied per phase) | — |
 
 ---
 
@@ -658,7 +803,8 @@ restore it or keep editing at any time.
 
 1. **Prompt history.** Keeping the last few copied prompts per phase would let an author see what they actually sent. Deferred to M5 — it is the first thing to add if authors ask "what did I ask for last time?".
 2. **Per-blog Publication context overrides** are in the model (`config.overrides`) but have no UI in M1. Only worth building if authors write for more than one blog with different company contexts.
-3. **Shareable URL state.** Encoding a whole configuration in the hash fragment would allow sharing without a file, but URLs get long fast and GitHub Pages cannot shorten them. File export is the honest answer; revisit only if asked.
+3. **Shareable URL state.** Encoding a whole configuration *in* the hash fragment would allow sharing without a file, but URLs get long fast and GitHub Pages cannot shorten them. Rejected. Note this is a different thing from importing *from* a URL, which §9.3 does support and which has no size limit.
+4. **Draft storage: decided against.** The article stays in the author's editor; the app never stores it, and phases 2–5 rely on the author attaching the draft in their assistant. This keeps unpublished content out of `localStorage` and removes any question about which copy is authoritative. The cost is accepted: one attachment per phase.
 
 ---
 
@@ -701,7 +847,9 @@ Installed at project scope, so it travels with the repo:
 
 Source: `https://raw.githubusercontent.com/Esri/esri-developer-agent-skills/refs/heads/main/skills/build-with-calcite-design-system/SKILL.md` (Apache-2.0). Re-fetch it on Calcite major upgrades; it is versioned with the design system, not with this app.
 
-Two things the skill contributed directly to this spec: the "Configuration and preview" layout pattern that drove §3.3, and the component selection table that corrected several component choices. It also references a `gather-arcgis-application-requirements` skill for clarifying project context — not installed, because §1–§14 of this document already serve that purpose.
+Also worth knowing: `init-spec` does not apply here (this document already exists and is richer than its template), and **`init-memory` should run after M0, not before** — four of its question groups (commands, architecture and file map, data flow, deployment) would be `_TBD_` until the scaffold exists.
+
+Two things the Calcite skill contributed directly to this spec: the "Configuration and preview" layout pattern that drove §3.3, and the component selection table that corrected several component choices. It also references a `gather-arcgis-application-requirements` skill for clarifying project context — not installed, because §1–§14 of this document already serve that purpose.
 
 Note one discrepancy, in case a call fails: the skill documents `fetch_esri_developer_doc`'s parameter as `page_url`, while the running server (v3.3.1) accepts `url`. Trust the server's own `tools/list` output over either document.
 
@@ -711,4 +859,22 @@ Note one discrepancy, in case a call fails: the skill documents `fetch_esri_deve
 2. Prefer the official sample code pages over inventing a layout. `sample-code/app-workspace-application/` and `sample-code/app-resizable-content/` already describe the two-pane shell this app needs.
 3. Pin the Calcite version exactly in `package.json`. On upgrade, re-copy the assets and re-read the release notes page through the MCP server before touching code.
 4. If the docs and a remembered API disagree, the docs win. If a component appears to be missing a capability the design needs, check the release notes for a rename before building a workaround.
-5. Run the skill's validation checklist at the end of any milestone that touches the UI: dependency and lockfile resolve the pinned version, components register, styles and icon assets load in the deployed environment (check the network panel on the GitHub Pages URL, not just locally), every changed control works by pointer and keyboard with a visible focus ring and an accessible name, and the mode applies to the whole app including scrollbars.
+5. Consult `docs/knowhow/` before planning (see §14.3), and flag any conflict with a recorded entry before starting.
+6. Run the skill's validation checklist at the end of any milestone that touches the UI: dependency and lockfile resolve the pinned version, components register, styles and icon assets load in the deployed environment (check the network panel on the GitHub Pages URL, not just locally), every changed control works by pointer and keyboard with a visible focus ring and an accessible name, and the mode applies to the whole app including scrollbars.
+
+### 14.3 Project know-how
+
+`docs/knowhow/` holds the accumulated judgment that neither this spec nor the code records: recurring pitfalls, the owner's taste, and **approaches already tried and rejected**. That last category is the one that pays for itself — without it, every new session re-proposes Tailwind, the deprecated React wrapper, a draft textarea, and add-only import merging.
+
+| File | Scope |
+|---|---|
+| `docs/knowhow/README.md` | The protocol: when to consult, what to capture, when to prune, and the instruction to challenge a request that conflicts with a recorded entry |
+| `docs/knowhow/calcite.md` | UI, components, styling, theming |
+| `docs/knowhow/content.md` | `data/**` and prompt line authoring |
+| `docs/knowhow/product.md` | Scope, UX structure, rejected features |
+
+Each area file carries `paths:` frontmatter so agents that support path-scoped loading pick it up automatically, and sections Rules / Pitfalls / Taste / Reference patterns / Rejected.
+
+Two rules from the protocol matter enough to repeat here: **a guardrail beats prose** — preset ids referencing a non-existent option should fail in the zod schema, not be warned about in markdown — and **propose, don't write**: new entries are batched proposals at natural pauses, not silent edits.
+
+Structure adapted from the `init-knowhow` skill proposal: <https://github.com/hhkaos/ai-codings-agents-resources/issues/3>. When that skill ships, re-run it to audit this directory rather than maintaining the structure by hand.

@@ -1,0 +1,28 @@
+---
+paths: ["data/**"]
+---
+
+# Prompt content (`data/**`)
+
+## Rules
+
+- **All option text lives in `data/*.json`.** Never hardcode a prompt line in a component — forks are expected to customize by editing JSON, not TypeScript.
+- **Company, product, and domain references use `{{placeholders}}`**, declared in `data/org-profile.json`. `requires` hides the option when the value is empty; `softRequires` keeps the option and drops the fragment. See `SPEC.md` §6.2.
+- **Option ids are stable and permanent.** They are referenced by presets, author defaults, saved blogs, and exported files. Rename the `text`, never the `id`.
+- **Preset section lists must reference ids that exist in that phase.** Validated by script when authored; this belongs in the zod schema as a guardrail.
+- Option text carries no trailing period and no trailing comma. The assembler adds the bullet and joins multi-values with `, `.
+
+## Taste
+
+- Prompt lines are instructions to a model, not prose: imperative, specific, one idea each.
+- Preset names teach. *Outsider skeptic*, *Skimmer test*, *Claim audit* tell an author that more than one kind of review exists, which a checkbox list never communicates.
+- Tones and styles carry a description and an example because the audience includes authors who do not know what "expository" means.
+
+## Pitfalls
+
+- The source spreadsheet had duplicate tones (`Warm`, `Humorous`) and typos (`Perfomance`, `Easiness of integration`, `mayor concerns`). Fixed on import. If re-deriving anything from the sheet, re-check.
+- Audience facets that start with an empty `options` array (`familiarity`, `adjacent-categories`, `our-products`, `our-sdks`) are intentional: they are free-text until a domain pack fills them. Do not invent defaults for them.
+
+## Rejected
+
+- **Keeping Esri/ArcGIS wording in the defaults** — replaced by placeholders so the app is vendor-neutral out of the box and as specific as the spreadsheet once Publication context is filled.
